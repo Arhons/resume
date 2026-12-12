@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;450;500;550;600;650;700;750;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213-1">
+  <link rel="stylesheet" href="styles.css?v=20261213-2">
   <script src="script.js?v=20261011-4" defer></script>
   <script src="trail.js?v=20261011-1" defer></script>
 </head>
@@ -46,7 +46,7 @@
         <div class="system-card"><div class="system-heading"><span class="status-dot" aria-hidden="true"></span> От запроса — к результату <span aria-hidden="true">↗</span></div><p>Архитектура AI-агента</p><div class="agent-flow" aria-label="Задача, контекст, инструменты, результат"><span>Задача</span><b aria-hidden="true">→</b><span>Контекст</span><b aria-hidden="true">→</b><span>Tools</span><b aria-hidden="true">→</b><span>Результат</span></div><div class="flow-track" aria-hidden="true"><span></span></div><div class="system-bottom"><span>LangGraph / LLM API</span><span>human + AI</span></div></div>
       </div>
     </section>
-    <div class="proof-strip" aria-label="Проекты в цифрах"><div><strong>3</strong><span>проекта<br>ML, Speech AI и инфраструктура</span></div><div><strong>6 мес.</strong><span>опыта разработки<br>личных проектов</span></div></div>
+    <div class="proof-strip" aria-label="Проекты в цифрах"><div><strong>4</strong><span>проекта<br>ML, речь, инфраструктура и стройка</span></div><div><strong>6 мес.</strong><span>опыта разработки<br>личных проектов</span></div></div>
     <div class="section-lead"><span class="eyebrow">SELECTED WORK / 2025–2026</span><p>Идеи, доведённые<br>до инженерных решений.</p><a href="https://github.com/Arhons" target="_blank" rel="noopener noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a></div>
 <section class="section" id="experience">
         <div class="card">
@@ -124,6 +124,27 @@
                   </ul>
                 </div>
               </div>
+              <article class="timeline-item" id="build-cycle-audit" aria-labelledby="build-cycle-audit-title">
+                <p class="experience-group-label">Строительная аналитика</p>
+                <div class="timeline-header">
+                  <h3 class="timeline-role" id="build-cycle-audit-title">Аудитор инвестиционно-строительного цикла</h3>
+                </div>
+                <div class="timeline-desc">
+                  <p><strong>Роль</strong> — разработка сервиса.</p>
+                  <p>Разработал веб-сервис, который по ссылке на корпус на наш.дом.рф собирает открытые документы и восстанавливает путь дома от оформления участка до ввода в эксплуатацию и кадастрового учёта.</p>
+                  <p>Отчёт показывает, какие этапы заняли больше эталонного срока и насколько. Для подтверждённых дат можно открыть первоисточник, а пробелы отмечаются в отчёте.</p>
+                  <p><strong>Стек</strong> — Python, pdfplumber, Tesseract OCR, Playwright, SQLite.</p>
+                  <details class="project-details">
+                    <summary>Мой вклад и статус проекта</summary>
+                    <ul>
+                      <li><strong>Собрал обработку открытых документов.</strong> Сервис разбирает проектные декларации и разрешительные документы, распознаёт сканы и подбирает документы к корпусу по адресу и реквизитам.</li>
+                      <li><strong>Реализовал расчёт сроков по этапам.</strong> Сервис сопоставляет даты между источниками. Когда в документе указан только месяц или квартал, длительность показывается диапазоном.</li>
+                      <li><strong>Сделал фоновый сбор и выгрузку.</strong> Сбор продолжается после закрытия вкладки. Недостающие PDF можно загрузить вручную, а готовый отчёт и документы скачать в ZIP.</li>
+                    </ul>
+                    <p><strong>Статус</strong> — рабочий прототип. Разбор документов, расчёт этапов и выгрузка отчёта проверены на реальных данных. Полнота автоматического сбора зависит от доступности открытых реестров и документов.</p>
+                  </details>
+                </div>
+              </article>
               </div>
           </div>
         </div>
