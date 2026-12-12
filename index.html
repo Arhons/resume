@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;450;500;550;600;650;700;750;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261011-4">
+  <link rel="stylesheet" href="styles.css?v=20261213-1">
   <script src="script.js?v=20261011-4" defer></script>
   <script src="trail.js?v=20261011-1" defer></script>
 </head>
@@ -46,7 +46,7 @@
         <div class="system-card"><div class="system-heading"><span class="status-dot" aria-hidden="true"></span> От запроса — к результату <span aria-hidden="true">↗</span></div><p>Архитектура AI-агента</p><div class="agent-flow" aria-label="Задача, контекст, инструменты, результат"><span>Задача</span><b aria-hidden="true">→</b><span>Контекст</span><b aria-hidden="true">→</b><span>Tools</span><b aria-hidden="true">→</b><span>Результат</span></div><div class="flow-track" aria-hidden="true"><span></span></div><div class="system-bottom"><span>LangGraph / LLM API</span><span>human + AI</span></div></div>
       </div>
     </section>
-    <div class="proof-strip" aria-label="Проекты в цифрах"><div><strong>3</strong><span>личных проекта<br>ML, RAG и Speech AI</span></div><div><strong>6 мес.</strong><span>опыта разработки<br>личных проектов</span></div></div>
+    <div class="proof-strip" aria-label="Проекты в цифрах"><div><strong>3</strong><span>проекта<br>ML, Speech AI и инфраструктура</span></div><div><strong>6 мес.</strong><span>опыта разработки<br>личных проектов</span></div></div>
     <div class="section-lead"><span class="eyebrow">SELECTED WORK / 2025–2026</span><p>Идеи, доведённые<br>до инженерных решений.</p><a href="https://github.com/Arhons" target="_blank" rel="noopener noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a></div>
 <section class="section" id="experience">
         <div class="card">
@@ -80,22 +80,31 @@
                   </ul>
                 </div>
               </div>
-            <div class="timeline-item">
-                <p class="experience-group-label">Личный проект</p>
+              <article class="timeline-item" id="site-outreach" aria-labelledby="site-outreach-title">
+                <p class="experience-group-label">Инфраструктура</p>
                 <div class="timeline-header">
-                  <div>
-                    <div class="timeline-role">Ответы по ПДД с RAG</div>
-                  </div>
-                  <div class="timeline-period">2025</div>
+                  <h3 class="timeline-role" id="site-outreach-title">Site Outreach</h3>
                 </div>
                 <div class="timeline-desc">
-                  <p class="timeline-duties-intro">Проектировал QA-систему на основе RAG для вопросов по ПДД РФ</p>
-                  <ul>
-                    <li>интегрировал систему с <strong>GigaChat API</strong>: реализовал взаимодействие RAG-пайплайна с языковой моделью для формирования ответов на пользовательские запросы по нормативной базе ПДД</li>
-                    <li>подготовил корпус нормативных материалов, разбил документы на семантические фрагменты, построил векторный индекс для retrieval и организовал кэширование результатов для снижения задержки при повторных обращениях</li>
-                  </ul>
+                  <p class="timeline-duties-intro"><strong>Платформа запуска и обслуживания сайтов малого бизнеса</strong></p>
+                  <p><strong>Роль:</strong> сооснователь, разработка инфраструктуры проекта</p>
+                  <p>Платформа автоматизирует путь от персонального демосайта до запуска сайта клиента. Начали с детейлинг-студий: команда собирает данные о компании, готовит демосайт и видео для продажи, а после сделки бизнес получает сайт и админку.</p>
+                  <p>Спроектировал развёртывание после оплаты, размещение нескольких клиентов на одном сервере, сохранение заявок при сбоях и восстановление из резервных копий.</p>
+                  <p><strong>Стек:</strong> Linux, Docker Compose, Caddy, PostgreSQL, Next.js, Payload CMS, HTTPS API, Timeweb S3, <code>pg_dump</code>, restic.</p>
+                  <details class="project-details">
+                    <summary>Мой вклад и статус проекта</summary>
+                    <p>В целевой подписочной модели заявки с сайта поступают в Telegram, где владелец может связаться с клиентом, записать его или поставить напоминание. Предусмотрели две модели монетизации: подписку с размещением на нашей инфраструктуре и выкуп с переносом сайта, админки и данных на сервер клиента.</p>
+                    <ul>
+                      <li><strong>Спроектировал развёртывание после оплаты.</strong> Сделка создаёт одну задачу на запуск. После подтверждения оплаты система выбирает подготовленный VPS с запасом CPU, памяти и диска, резервирует место и закрепляет сервер за бизнесом. При сбое повтор продолжает то же развёртывание, не создаёт второй контур и не перезаписывает клиентские данные.</li>
+                      <li><strong>Определил архитектуру размещения нескольких клиентов на одном VPS.</strong> Для каждого бизнеса предусмотрел отдельный комплект из сайта на Next.js, админки на Payload CMS и PostgreSQL, со своими сетями, томами и учётными данными. Caddy, мониторинг и агенты резервного копирования общие. Заложил ориентир в 10 активных контуров на сервер с обязательной проверкой нагрузки.</li>
+                      <li><strong>Спроектировал маршрутизацию через Caddy.</strong> Несколько доменов могут указывать на один IP. Caddy направляет запрос по имени домена в нужный контур: публичный адрес ведёт на сайт, технический — в админку. Сайт читает данные через внутренний API, а PostgreSQL и служебные порты остаются внутри сети. Предусмотрел проверку конфигурации Caddy и автоматическое обслуживание HTTPS.</li>
+                      <li><strong>Проработал сохранение заявок при сбоях.</strong> Заявка и событие для отправки в центр записываются в одной транзакции в базе клиента. Если связь с центром пропадает, сайт продолжает принимать заявки. После восстановления связи очередь доставляет накопившиеся события, а их идентификаторы защищают от повторной обработки.</li>
+                      <li><strong>Разработал схему резервного копирования и восстановления.</strong> Для центральной базы заложил часовой цикл, для клиентских баз и медиа — четырёхчасовой. Копии хранятся в приватном Timeweb S3 вне рабочих VPS. Описал восстановление на чистом сервере и критерии переключения DNS: сайт открывается, вход в админку работает, тестовая заявка сохраняется.</li>
+                    </ul>
+                    <p><strong>Что можно показать:</strong> эталонный сайт «Формула Блеска», конфигурацию Caddy, Docker Compose и скрипты PostgreSQL с пробным восстановлением. Автоматический запуск от оплаты до выдачи доступа, нагрузку десяти контуров и восстановление целого VPS из S3 спроектировали. Эти сценарии требуют сквозной проверки.</p>
+                  </details>
                 </div>
-              </div>
+              </article>
               <div class="timeline-item">
                 <p class="experience-group-label">Личный проект</p>
                 <div class="timeline-header">

@@ -135,3 +135,30 @@
 }
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-trail{display:none!important}}
 @media print{.hero-trail{display:none!important}}
+
+.project-details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.project-details summary {
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 550;
+  min-height: 24px;
+  padding-block: 4px;
+}
+.project-details summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.project-details[open] summary {
+  margin-bottom: 10px;
+}
+.timeline:has(.project-details[open]) {
+  align-items: start;
+}
+@media print {
+  .project-details {
+    display: none;
+  }
+}
