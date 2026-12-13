@@ -13,9 +13,6 @@ function createProjectDeck(canvas, projects, onSelect, motionAllowed) {
   const fullTurn = Math.PI * 2;
   const count = projects.length;
   const wrap = index => (index % count + count) % count;
-  const width = 1000;
-  const height = 704;
-  const spacing = 562;
   let covers = [];
   let position = 0;
   let destination = 0;
@@ -74,88 +71,180 @@ function createProjectDeck(canvas, projects, onSelect, motionAllowed) {
     return cover;
   }
 
-  function drawCover(offset) {
+  // Card widths are world units. The outer edge travels backwards first.
+  // X, depth and yaw in degrees, sampled every tenth of a card interval.
+  const path = [
+    [0, 0, 0], [.14, .13, 15], [.315, .27, 32], [.49, .405, 51],
+    [.635, .545, 70], [.765, .68, 90], [.956, .8, 112],
+    [1.145, 1, 135], [1.295, 1.18, 155], [1.43, 1.32, 172],
+    [1.55, 1.39, 180], [1.68, 1.39, 180], [1.83, 1.39, 180],
+    [2, 1.39, 180], [2.19, 1.39, 180], [2.4, 1.39, 180], [2.63, 1.39, 180]
+  ];
+
+  // Interpolate neighbouring poses with continuous velocity at the joins.
+  function poseAt(distance) {
+    const n = Math.floor(distance * 10);
+    const t = distance * 10 - n;
+    const a = path[n], b = path[n + 1];
+    return a.map((v, k) => {
+      const prev = n ? path[n - 1][k] : -b[k];
+      const next = path[n + 2][k];
+      const enter = (b[k] - prev) / 2;
+      const exit = (next - v) / 2;
+      return v + (b[k] - v) * t * t * (3 - 2 * t)
+        + t * (1 - t) * (enter * (1 - t) - exit * t);
+    });
+  }
+
+  const focal = 2.87;
+  let unit;
+  let columns = [];
+  function drawCover(cover, offset) {
     const distance = Math.abs(offset);
-    if (distance > 1.48) return;
-    const cover = covers[wrap(Math.round(position + offset))];
-    const warp = Math.min(1, distance);
-    const cardWidth = 476 - 42 * warp;
-    const left = width / 2 + offset * spacing - cardWidth / 2;
-    context.globalAlpha = 1 - .16 * warp;
-    if (distance < .001) {
-      context.drawImage(cover, left, 52, cardWidth, 600);
-      return;
-    }
-    // Project successive strips to curve the outer edges towards the viewer.
-    const slices = Math.ceil(cardWidth * canvas.width / width);
-    const projectedLeft = Math.round(left * canvas.width / width);
-    const pixel = width / canvas.width;
-    for (let i = 0; i < slices; i++) {
-      if (projectedLeft + i < 0 || projectedLeft + i >= canvas.width) continue;
-      const t = i / slices;
-      const outer = offset > 0 ? t : 1 - t;
-      const h = 600 * (1 - .32 * warp + 1.85 * warp ** 3 * outer ** 2);
-      context.drawImage(cover, t * 800, 0, 800 / slices, 1000,
-        (projectedLeft + i) * pixel, (height - h) / 2, pixel, h);
+    if (distance >= 1.5) return;
+    const [x, z, degrees] = poseAt(distance);
+    const side = Math.sign(offset);
+    const yaw = side * Math.min(180, degrees) * Math.PI / 180;
+    const dx = Math.cos(yaw) / 2, dz = Math.sin(yaw) / 2;
+    const scaleL = focal / (focal + z - dz);
+    const scaleR = focal / (focal + z + dz);
+    const left = (side * x - dx) * scaleL;
+    const right = (side * x + dx) * scaleR;
+    const span = right - left;
+    if (Math.abs(span) * unit < .5) return;
+
+    // Project the two vertical edges. A negative span naturally reveals the back.
+    // Interpolate reciprocal depth so the lettering follows the plane in perspective.
+    const sampleWidth = cover.width * scaleL * scaleR / (unit * Math.abs(span));
+    for (let i = 0; i < columns.length; i++) {
+      const { ray, stretch } = columns[i];
+      const t = (ray - left) / span;
+      if (t < 0 || t > 1) continue;
+      const scale = scaleL + (scaleR - scaleL) * t;
+      const u = t * scaleR / scale;
+      const h = 1.25 * unit * scale * stretch;
+      const sample = Math.min(cover.width, sampleWidth / (scale * scale));
+      const sx = Math.min(cover.width - sample, Math.max(0, u * cover.width - sample / 2));
+      context.drawImage(cover, sx, 0, sample, cover.height, i, (canvas.height - h) / 2, 1, h);
     }
   }
 
   function paint() {
-    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    context.clearRect(0, 0, width, height);
+    if (!columns.length || !canvas.clientWidth) return;
+    context.clearRect(0, 0, canvas.width, canvas.height);
     const center = Math.round(position);
-    for (let i = center - 1; i <= center + 1; i++) drawCover(i - position);
+    for (const i of [center - 1, center + 1, center]) {
+      drawCover(covers[wrap(i)], i - position);
+    }
   }
 
   function resize() {
     if (!canvas.clientWidth) return;
-    const resolution = Math.min(2, window.devicePixelRatio || 1);
+    const resolution = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
     canvas.width = Math.round(canvas.clientWidth * resolution);
     canvas.height = Math.round(canvas.clientHeight * resolution);
+    unit = canvas.width * .36;
+    // Bend the outer edges of the view without bending cards in the centre.
+    columns = Array.from({length: canvas.width}, (_, i) => {
+      const x = (i + .5 - canvas.width / 2) / unit;
+      const edge = Math.max(0, (Math.abs(x) - 1) / .39);
+      return { ray: x - Math.sign(x) * .215 * edge ** 2, stretch: 1 + .43 * edge ** 1.6 };
+    });
     paint();
   }
 
+  // Accelerate through the edge-on turn, then coast to the resting angle.
+  function spin(seconds) {
+    if (seconds >= 3.65) return 1;
+    if (seconds < .6) {
+      const t = seconds / .6;
+      return t * t * (.39 + .63 * t - .535 * t * t);
+    }
+    const t = seconds - .6;
+    return 1 - .515 * Math.exp(-1.43 * t) * (1 - (t / 3.05) ** 3);
+  }
+
   function moveTo(index, animate = true) {
+    const release = drag;
     drag = null;
     cancelAnimationFrame(frame);
-    // Take the shortest path, including the transition from the last item to the first.
-    const delta = index - position;
-    destination = index - Math.round(delta / count) * count;
     const start = position;
     const started = performance.now();
-    function step(now) {
-      const elapsed = Math.max(0, now - started);
-      const progress = animate && motionAllowed() ? Math.min(1, elapsed / 530) : 1;
-      position = start + (destination - start) * (1 - (1 - progress) ** 4);
+    const moving = animate && motionAllowed();
+    const previous = destination;
+    // Repeated clicks advance from the requested card, even mid-turn.
+    // Drags and direct links instead use the closest copy on the ring.
+    const anchor = moving && !release?.moved ? previous : start;
+    destination = index + Math.round((anchor - index) / count) * count;
+    if (!moving) {
+      position = destination;
       paint();
-      if (progress < 1) frame = requestAnimationFrame(step);
+      return;
     }
-    step(started);
+    // Button turns settle just past centre. A direct drag snaps squarely into place.
+    const snap = release?.moved || previous === destination;
+    const target = snap ? destination : destination + .06;
+    const speed = release?.speed || 0;
+    const pace = Math.max(1, Math.abs(target - start) / 2);
+    if (start === target) return;
+    function step(now) {
+      const t = Math.max(0, now - started) / 1000;
+      if (snap) {
+        // Critically damped snap, with the pointer's release velocity.
+        const gap = start - target;
+        position = target + (gap + (speed + 10 * gap) * t) * Math.exp(-10 * t);
+        if (t >= 1.1) position = target;
+      } else {
+        const progress = spin(t * pace);
+        position = progress === 1 ? target : start + (target - start) * progress;
+      }
+      paint();
+      if (position !== target) frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
   }
 
   canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || drag) return;
     cancelAnimationFrame(frame);
-    drag = { id: event.pointerId, x: event.clientX, start: position };
+    drag = { id: event.pointerId, x: event.clientX, start: position, time: event.timeStamp, speed: 0, moved: false };
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId || !motionAllowed()) return;
-    const travel = (event.clientX - drag.x) / (canvas.clientWidth * spacing / width);
-    position = drag.start - Math.max(-1, Math.min(1, travel));
+    if (drag?.id !== event.pointerId) return;
+    const dx = drag.x - event.clientX;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    drag.moved = true;
+    if (!motionAllowed()) return;
+    const next = drag.start + dx / (canvas.clientWidth * .42);
+    const dt = Math.max(8, event.timeStamp - drag.time);
+    const speed = (next - position) * 1000 / dt;
+    drag.speed = Math.max(-4, Math.min(4, .55 * drag.speed + .45 * speed));
+    drag.time = event.timeStamp;
+    position = next;
     paint();
   });
   canvas.addEventListener('pointerup', event => {
     if (drag?.id !== event.pointerId) return;
-    const difference = event.clientX - drag.x;
+    const difference = drag.x - event.clientX;
     const fraction = (event.clientX - canvas.getBoundingClientRect().left) / canvas.clientWidth;
-    let direction = 0;
-    if (Math.abs(difference) > 30) direction = -Math.sign(difference);
-    else if (fraction < .25 || fraction > .75) direction = Math.sign(fraction - .5);
-    onSelect(wrap(destination + direction));
+    let target = destination;
+    if (drag.moved && motionAllowed()) {
+      if (event.timeStamp - drag.time > 90) drag.speed = 0;
+      target = Math.round(position + drag.speed * .1);
+      if (target === Math.round(drag.start) && Math.abs(difference) > 30) target += Math.sign(difference);
+    } else if (Math.abs(difference) > 30) {
+      target += Math.sign(difference);
+    } else if (!drag.moved && (fraction < .25 || fraction > .75)) {
+      target += Math.sign(fraction - .5);
+    }
+    onSelect(wrap(target));
   });
   canvas.addEventListener('lostpointercapture', event => {
-    if (drag?.id === event.pointerId) moveTo(wrap(destination));
+    if (drag?.id === event.pointerId) {
+      drag.speed = 0;
+      moveTo(wrap(destination));
+    }
   });
 
   covers = projects.map(makeCover);
