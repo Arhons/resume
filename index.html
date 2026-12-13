@@ -13,7 +13,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-cyrillic-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=editorial-10">
+  <link rel="stylesheet" href="styles.css?v=mobile-1">
   <script>
     // Keep the text in place while the page loads, regardless of network speed.
     if ((!location.hash || location.hash === '#main') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -21,7 +21,7 @@
     }
   </script>
   <script src="carousel.js?v=rotation-2" defer></script>
-  <script src="script.js?v=editorial-7" defer onerror="document.documentElement.classList.remove('intro-pending')"></script>
+  <script src="script.js?v=mobile-1" defer onerror="document.documentElement.classList.remove('intro-pending')"></script>
   <script src="trail.js?v=editorial-1" defer></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
     <div class="utilities">
       <button id="motion" class="icon" aria-label="Приостановить анимацию" title="Приостановить анимацию" hidden></button>
       <button id="theme" class="icon" aria-label="Включить тёмную тему" title="Включить тёмную тему" hidden></button>
-      <a class="contact-link" href="#contact">Связаться <span aria-hidden="true">↗</span></a>
+      <a class="contact-link" href="#contact">Связаться</a>
       <button class="icon" id="menu" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav" hidden></button>
     </div>
     <nav id="mobile-nav" aria-label="Разделы" hidden></nav>
@@ -61,7 +61,9 @@
         <div class="orbit"><i></i></div>
         <div class="orbit secondary"><i></i></div>
         <img src="assets/portrait.webp" alt="Михаил Насибов за ноутбуком" width="1448" height="1086" fetchpriority="high">
-        <div class="star" aria-hidden="true">✳</div>
+        <svg class="star" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 0V32M0 16H32M5 5L27 27M5 27L27 5" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
       </div>
     </section>
     <section class="projects wrap" id="experience" tabindex="-1" aria-labelledby="projects-title">
@@ -189,7 +191,7 @@
     <section class="split wrap" id="skills">
       <div>
         <h2>Навыки</h2>
-        <p class="context">Выбери технологию с меткой ↗, чтобы увидеть, в каких проектах я её использовал.</p>
+        <p class="context">Выбери технологию с меткой&nbsp;<span class="arrow" role="img" aria-label="стрелка вверх вправо"></span>, чтобы увидеть, в каких проектах я её использовал.</p>
         <div id="matches" aria-live="polite"></div>
       </div>
       <div class="tree">
@@ -342,10 +344,10 @@
         <p id="additional">Русский — родной · Английский — B2</p>
       </div>
       <div class="links">
-        <a href="https://t.me/arhonx">Telegram <span>@arhonx ↗</span></a>
-        <a href="mailto:nasibovmisha2001@mail.ru">Email <span>nasibovmisha2001@mail.ru ↗</span></a>
-        <a href="tel:+79645683322">Телефон <span>+7 (964) 568-33-22 ↗</span></a>
-        <a href="https://github.com/Arhons">GitHub <span>github.com/Arhons ↗</span></a>
+        <a href="https://t.me/arhonx">Telegram <span>@arhonx</span></a>
+        <a href="mailto:nasibovmisha2001@mail.ru">Email <span>nasibovmisha2001@mail.ru</span></a>
+        <a href="tel:+79645683322">Телефон <span>+7 (964) 568-33-22</span></a>
+        <a href="https://github.com/Arhons">GitHub <span>github.com/Arhons</span></a>
       </div>
     </div>
     <div class="bottom wrap"><button data-print>Резюме / PDF ↓</button><a href="#main">В начало ↑</a></div>

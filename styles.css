@@ -67,6 +67,7 @@
   --soft: #223129;
 }
 * { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 body, h1, h2, h3, p { margin: 0 }
 body {
   color: var(--ink);
@@ -136,12 +137,37 @@ nav { gap: clamp(20px, 3vw, 42px) }
 .icon:hover { background: var(--soft); border-radius: 50% }
 .icon::before, .icon::after, .download, .cards-icon, .list-icon { content: ""; display: block }
 #theme::before { width: 16px; height: 16px; margin: -4px -4px 0 0; border-radius: 50%; box-shadow: -4px 4px 0 1px currentColor }
-.dark #theme::before { content: "☀"; font: 24px/1 Arial; width: auto; height: auto; box-shadow: none; margin: 0 }
+.dark #theme::before {
+  width: 22px;
+  height: 22px;
+  box-shadow: none;
+  margin: 0;
+  background: currentColor;
+  --sun-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath d='M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4'/%3E%3C/svg%3E");
+  -webkit-mask: var(--sun-icon) center / contain no-repeat;
+  mask: var(--sun-icon) center / contain no-repeat;
+}
 #motion::before { width: 5px; height: 14px; border-inline: 3px solid }
 .paused #motion::before { width: 0; height: 0; border: 8px solid transparent; border-right: 0; border-left: 12px solid }
 .icon:not(#menu)::after { display: none }
 .contact-link { margin-left: 15px; border-left: 1px solid var(--line); padding-left: 24px }
-.contact-link span, .primary span { margin-left: 6px; font: 22px/1 Arial; display: inline-block; vertical-align: middle }
+.primary span { margin-left: 6px; font: 22px/1 Arial; display: inline-block; vertical-align: middle }
+/* Use vector marks so iOS never substitutes a coloured emoji. */
+@media screen {
+  .arrow, .contact-link::after, .tools button::after, #matches a::after, .links span::after {
+    content: "";
+    display: inline-block;
+    width: .82em;
+    height: .82em;
+    vertical-align: -.035em;
+    background: currentColor;
+    --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M2 14 13.5 2.5M4 2.5h9.5V12'/%3E%3C/svg%3E");
+    -webkit-mask: var(--arrow-icon) center / contain no-repeat;
+    mask: var(--arrow-icon) center / contain no-repeat;
+  }
+  .tools button::after, #matches a::after, .links span::after { margin-left: .3em }
+  .contact-link::after { margin-left: .55em; width: .92em; height: .92em }
+}
 #menu { display: none }
 #mobile-nav { position: absolute; inset: 100% 0 auto; padding: 16px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 18px 30px #152b1b16 }
 
@@ -231,7 +257,7 @@ h1 em { display: block; margin-left: .015em; font-size: 1.11em }
   width: 124%;
   height: auto;
 }
-.star { color: var(--accent); top: 13%; right: 3%; font: 400 clamp(44px, 5vw, 78px)/1 Arial; animation: spin 25s linear infinite }
+.star { color: var(--accent); top: 13%; right: 3%; width: 9%; animation: spin 25s linear infinite }
 
 /* The list is the default reading and printing surface. */
 section:not(.hero), footer .split { padding-block: clamp(42px, 5vw, 80px); border-top: 1px solid var(--line) }
@@ -283,7 +309,6 @@ summary:hover { color: var(--accent) }
 .tools { margin: 0 0 18px 10px; padding-left: 20px; border-left: 1px solid var(--line); display: flex; gap: 5px 16px; flex-wrap: wrap; align-items: baseline; font-size: 15px; color: var(--muted) }
 .tools button { color: var(--accent); min-height: 36px; font-weight: 660 }
 @media screen {
-  .tools button::after { content: " ↗" }
   .split.in-view > * { animation: arrive .58s var(--curve) backwards }
   .split.in-view > :nth-child(2) { animation-delay: .08s }
 }
@@ -350,13 +375,15 @@ footer h2 em { display: block; font-size: 1.18em }
 }
 @media screen and (max-width: 820px) {
   .masthead { min-height: 65px }
+  .icon { width: 44px; height: 44px }
+  .contact-link { display: flex; align-items: center; min-height: 44px; border: 0; padding-inline: 8px; margin: 0 }
   .masthead nav:first-of-type { display: none }
   #menu { display: grid; margin-left: 8px; align-content: center; gap: 5px }
   #menu::before, #menu::after { width: 21px; height: 1.5px; background: currentColor }
   #menu[aria-expanded=true]::before { transform: translateY(3.25px) rotate(45deg) }
   #menu[aria-expanded=true]::after { transform: translateY(-3.25px) rotate(-45deg) }
   #mobile-nav { flex-direction: column; align-items: stretch; gap: 0 }
-  #mobile-nav a { padding-block: 11px }
+  #mobile-nav a { width: 100%; padding-block: 12px; text-align: center }
   .hero-copy { padding-block: 30px }
   h1 { font-size: 10.7vw }
   .role { font-size: 16px }
@@ -370,27 +397,43 @@ footer h2 em { display: block; font-size: 1.18em }
 }
 @media screen and (max-width: 700px) {
   .wrap { width: 90% }
-  .hero { display: block }
-  .hero-copy { padding-block: 30px 26px }
-  .availability { font-size: 10px; gap: 4px }
-  .art { width: 46%; position: absolute; top: 62px; right: 0; overflow: clip; border-radius: 0 0 50% 50% }
-  .art img { width: 127%; bottom: -3% }
-  .sun { inset: 4% 1% 0 }
-  .star { font-size: 24px; top: 0; right: 2% }
-  .orbit { display: none }
-  h1 { margin: 22px 0 0; font-size: 12.6vw; min-height: 46vw; padding-top: 5vw }
-  .role { font-size: clamp(15px,4.35vw,22px) }
-  .intro { max-width: none; font-size: 15px; line-height: 1.55 }
+  .hero { grid-template-columns: 52% 48%; padding-block: 26px 28px }
+  .hero-copy { display: contents }
+  .hero-copy > :not(h1) { grid-column: 1 / -1 }
+  .availability { gap: 4px; margin-bottom: 16px }
+  h1 { align-self: center; font-size: 12.6vw; margin: 0 0 4vw -.04em }
+  .art { width: 96%; margin: 0; grid-area: 2 / 2; align-self: center }
+  .art img { width: 126%; bottom: 1%; clip-path: ellipse(39% 57% at 51% 43%) }
+  .sun { inset: 5% 2% 1% }
+  .star { width: 12%; top: 4%; right: 2% }
+  .orbit { width: 108%; left: -4%; opacity: .58 }
+  .orbit.secondary { opacity: .32 }
+  .orbit i::after { width: 5px; height: 5px }
+  .role { margin-top: 20px; font-size: clamp(15px,4.35vw,22px) }
+  .intro { max-width: none; font-size: 15px; line-height: 1.55; text-wrap: balance }
   .monogram { font-size: 37px }
-  .contact-link { padding-left: 12px; margin-left: 6px }
-  .contact-link span { font-size: 17px; margin: 0 }
-  .actions { margin-top: 20px; gap: 21px }
+  .actions { margin-top: 20px; gap: 21px; flex-wrap: wrap }
   .actions a, .actions button { gap: 6px; min-height: 46px; font-size: 14px }
   .actions a span { margin: 0 }
   .section-head { flex-wrap: wrap; gap: 15px }
-  .switch button { padding: 9px 16px; font-size: 13px }
-  .project-tabs { margin: 12px 0 16px; gap: 0 16px }
-  .project-tabs button { font-size: 13px; min-height: 40px }
+  .switch { flex: 1 1 240px; max-width: 400px }
+  .switch button { flex: 1; justify-content: center; padding: 10px 12px; min-height: 44px }
+  .project-tabs {
+    position: relative;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin: 10px 0 16px;
+    gap: 20px;
+    --edges: linear-gradient(to right, transparent, black var(--left, 0px), black calc(100% - var(--right, 0px)), transparent);
+    -webkit-mask-image: var(--edges);
+    mask-image: var(--edges);
+  }
+  .project-tabs.more-left { --left: 28px }
+  .project-tabs.more-right { --right: 28px }
+  .project-tabs::-webkit-scrollbar { display: none }
+  .project-tabs button { flex: none; min-height: 46px; outline-offset: -3px }
   .showcase { margin-top: 20px }
   .deck, #skills > div:first-child { position: static }
   .deck { max-width: 440px; margin-inline: auto }
@@ -398,23 +441,44 @@ footer h2 em { display: block; font-size: 1.18em }
   .cards .showcase, .projects:not(.cards) article, .split { display: block }
   .cards article { padding-top: 23px }
   .mono { font-size: 11px; letter-spacing: .025em }
-  .availability { font-size: 10px }
-  .split > :nth-child(2) { margin-top: 26px }
+  .split > :nth-child(2) { margin-top: 22px }
   section:not(.hero), footer .split { padding-block: 32px }
   #experience { padding-top: 28px }
-  h2 { font-size: 35px }
-  .context { margin-top: 12px }
-  .description { font-size: 15px }
-  .split summary { font-size: 18px; min-height: 54px }
+  h2 { font-size: clamp(32px, 9vw, 42px) }
+  h3 { font-size: clamp(25px, 7.2vw, 32px) }
+  .context { margin-top: 12px; max-width: 46ch; text-wrap: pretty }
+  .description { line-height: 1.6 }
+  .split summary { font-size: 18px; min-height: 56px }
+  .tree-bar { padding-bottom: 6px }
+  .tree-bar button { min-height: 44px }
+  .tools { margin: 0 0 16px 10px; padding-left: 16px; gap: 0 14px; align-items: center }
+  .tools > :is(button, span) { display: inline-flex; align-items: center; min-height: 40px; text-align: left }
+  .tools button::after { flex-shrink: 0 }
+  #matches:not(:empty) { margin: -4px 0 16px 10px; padding: 0; scroll-margin-block: 24px }
+  #matches strong { width: 100%; overflow-wrap: anywhere }
+  #matches a { padding-block: 10px; border-radius: 24px }
   .links a { font-size: 14px }
-  .links span { font-size: 15px }
+  .links span { font-size: 15px; overflow-wrap: anywhere }
+  .bottom { padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)) }
+  .bottom :is(button,a) { display: inline-flex; align-items: center; min-height: 44px }
+}
+@media screen and (max-height: 460px) {
+  .deck, #skills > div:first-child { position: static }
+}
+@media screen and (pointer: coarse) {
+  button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+  :is(button, a, summary):active { opacity: .7 }
+  .controls button:hover, .icon:hover { background: none; color: inherit }
+  .tools button[aria-pressed=false]:hover { text-decoration: none }
+  .project-tabs button:not([aria-current=true]):hover { color: var(--muted); border-color: transparent }
 }
 @media screen and (max-width: 374px) {
   .actions { gap: 11px }
   .actions a, .actions button { font-size: 13px }
   .primary { padding-inline: 12px }
-  .icon { width: 35px }
+  .icon { width: 40px }
   #menu { margin: 0 }
+  .tools { font-size: 14px; gap: 0 12px; padding-left: 12px }
 }
 @media (scripting: none) {
   [data-print], #skills .context, .tools button::after { display: none }

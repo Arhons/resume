@@ -169,6 +169,21 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width: 820px)').onchange = () => toggleMenu(false);
 
+function markTabEdges() {
+  const remaining = tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft;
+  tabs.classList.toggle('more-left', tabs.scrollLeft > 1);
+  tabs.classList.toggle('more-right', remaining > 1);
+}
+
+// Keep the active project visible without scrolling the whole page on a swipe.
+function revealTab() {
+  markTabEdges();
+  if (tabs.scrollWidth <= tabs.clientWidth) return;
+  const active = tabs.children[current];
+  const left = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
+  tabs.scrollTo({ left, behavior: root.classList.contains('paused') ? 'instant' : 'smooth' });
+}
+
 function selectProject(index, animate = true) {
   const size = articles.length;
   const next = (index + size) % size;
@@ -180,6 +195,7 @@ function selectProject(index, animate = true) {
     tabs.children[i].setAttribute('aria-current', String(current === i));
   });
   const number = String(current + 1).padStart(2, '0');
+  revealTab();
   stage.querySelector('output').textContent = number + ' / ' + String(size).padStart(2, '0');
   statusText.textContent = 'Проект ' + (current + 1) + ' из ' + size + '. ' + articles[current].querySelector('h3').textContent;
   deck?.moveTo(current, animate);
@@ -238,6 +254,9 @@ function setupProjects() {
   };
   selectProject(0, false);
   setView('cards');
+  tabs.addEventListener('scroll', markTabEdges);
+  new ResizeObserver(revealTab).observe(tabs);
+  document.fonts.ready.then(revealTab);
   window.addEventListener('hashchange', followProjectLink);
   window.addEventListener('load', followProjectLink);
 }
@@ -269,7 +288,7 @@ skills.forEach(skill => {
     matches.append(name);
     for (const id of skill.dataset.projects.split(' ')) {
       const link = document.createElement('a');
-      link.textContent = document.getElementById(id).dataset.tab + ' ↗';
+      link.textContent = document.getElementById(id).dataset.tab;
       link.href = '#' + id;
       matches.append(link);
     }
@@ -282,7 +301,9 @@ skills.forEach(skill => {
 });
 
 mobile.addEventListener('change', () => {
-  document.querySelector('#skills > div:first-child').append(matches);
+  const selected = document.querySelector('.tools [aria-pressed=true]');
+  const target = mobile.matches && selected ? selected.closest('details') : document.querySelector('#skills > div:first-child');
+  target.append(matches);
 });
 
 let closedBranches = [];
