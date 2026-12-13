@@ -4,375 +4,333 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Михаил Насибов — LLM Engineer / AI Agents Developer. AI-агенты, RAG, распознавание речи. Проекты, стек и контакты.">
-  <meta name="theme-color" content="#f5f5ef">
+  <meta name="theme-color" content="#f8f8f2">
   <meta property="og:title" content="Михаил Насибов — LLM Engineer">
-  <meta property="og:description" content="От идеи до работающего AI-сервиса. Избранные проекты, инженерные решения и контакты.">
+  <meta property="og:description" content="Личные проекты, инженерные решения, навыки и контакты.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://arhons.github.io/resume/">
   <title>Михаил Насибов — LLM Engineer / AI Agents Developer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;450;500;550;600;650;700;750;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213-3">
-  <script src="script.js?v=20261011-4" defer></script>
-  <script src="trail.js?v=20261011-1" defer></script>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-cyrillic-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=editorial-1">
+  <script src="carousel.js?v=editorial-1" defer></script>
+  <script src="script.js?v=editorial-1" defer></script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><div class="ambient-wash ambient-wash-a"></div><div class="ambient-wash ambient-wash-b"></div><canvas id="ambient-canvas"></canvas></div>
-  <canvas id="ambient-sections" aria-hidden="true"></canvas>
-  <button id="motion-toggle" class="motion-toggle" type="button" aria-label="Анимация" aria-pressed="false" hidden><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">Анимация: вкл</span></button>
-  <a class="skip-link" href="#main">Перейти к резюме</a>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="wordmark" href="#main" aria-label="Михаил Насибов — начало"><span class="brand-mark" aria-hidden="true">м<span>н</span></span><span>Михаил Насибов<small>LLM ENGINEER</small></span></a>
-    <nav aria-label="Основная навигация"><a href="#experience">Проекты</a><a href="#skills">Навыки</a><a href="#about">Подход</a></nav>
-    <a class="header-contact" href="#contact">На связи <span aria-hidden="true">↗</span></a>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead wrap">
+    <a class="monogram" href="#main" aria-label="Михаил Насибов — в начало">мн<span>.</span></a>
+    <nav aria-label="Навигация по резюме">
+      <a href="#experience">Проекты</a>
+      <a href="#skills">Навыки</a>
+      <a href="#about">Подход</a>
+      <a href="#education">Образование</a>
+    </nav>
+    <div class="utilities">
+      <button id="motion" class="icon" aria-label="Приостановить анимацию" title="Приостановить анимацию" hidden></button>
+      <button id="theme" class="icon" aria-label="Включить тёмную тему" title="Включить тёмную тему" hidden></button>
+      <a class="contact-link" href="#contact">Связаться <span aria-hidden="true">↗</span></a>
+      <button class="icon" id="menu" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav" hidden></button>
+    </div>
+    <nav id="mobile-nav" aria-label="Разделы" hidden></nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-trail" aria-hidden="true"></div>
+    <section class="hero wrap" aria-labelledby="name">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Открыт к предложениям <span class="eyebrow-location">/ Москва</span></div>
-        <p class="hero-intro">Михаил Насибов · AI Agents Developer</p>
-        <h1 id="hero-title">LLM Engineer<span class="hero-headline">Превращаю ИИ<br>в <em>работающие</em><br>продукты<span class="accent-dot">.</span></span></h1>
-        <p class="hero-subtitle">AI-агенты, поиск по знаниям и распознавание речи. <br>От выбора модели до интеграции в backend.</p>
-        <p class="print-contact">Москва · <a href="mailto:nasibovmisha2001@mail.ru">nasibovmisha2001@mail.ru</a> · +7 (964) 568-33-22<br><a href="https://t.me/arhonx">t.me/arhonx</a> · <a href="https://github.com/Arhons">github.com/Arhons</a></p>
-        <div class="hero-actions"><a class="button primary" href="https://t.me/arhonx" target="_blank" rel="noopener noreferrer">Обсудить работу <span aria-hidden="true">↗</span></a><button class="button secondary" type="button" data-print>Резюме / PDF <span aria-hidden="true">↓</span></button></div>
-        <p class="hero-footnote">Python <span>·</span> LangGraph <span>·</span> FastAPI <span>·</span> RAG</p>
+        <p class="availability mono">Открыт к предложениям <span>/</span> Москва</p>
+        <h1 id="name">Михаил <em>Насибов</em></h1>
+        <p class="role">LLM Engineer <span>/</span> AI Agents Developer</p>
+        <p class="intro">Разрабатываю ИИ-агентов и сервисы на Python для работы с документами, данными и речью.</p>
+        <div class="actions">
+          <a class="primary" href="#experience">Личные проекты <span aria-hidden="true">↓</span></a>
+          <button data-print>Резюме / PDF <i class="download" aria-hidden="true"></i></button>
+        </div>
+        <p class="print-only"><a href="https://t.me/arhonx">t.me/arhonx</a> · <a href="mailto:nasibovmisha2001@mail.ru">nasibovmisha2001@mail.ru</a> · <a href="tel:+79645683322">+7 (964) 568-33-22</a> · <a href="https://github.com/Arhons">github.com/Arhons</a></p>
       </div>
-      <div class="hero-visual">
-        <div class="portrait-wrap"><img class="portrait" src="Avatar.jpg?v=20260914-2" alt="Михаил Насибов" width="1280" height="960" fetchpriority="high"></div>
-        <div class="system-card"><div class="system-heading"><span class="status-dot" aria-hidden="true"></span> От запроса — к результату <span aria-hidden="true">↗</span></div><p>Архитектура AI-агента</p><div class="agent-flow" aria-label="Задача, контекст, инструменты, результат"><span>Задача</span><b aria-hidden="true">→</b><span>Контекст</span><b aria-hidden="true">→</b><span>Tools</span><b aria-hidden="true">→</b><span>Результат</span></div><div class="flow-track" aria-hidden="true"><span></span></div><div class="system-bottom"><span>LangGraph / LLM API</span><span>human + AI</span></div></div>
+      <div class="art">
+        <div class="sun"></div>
+        <div class="orbit"><i></i></div>
+        <div class="orbit secondary"><i></i></div>
+        <img src="assets/portrait.webp" alt="Михаил Насибов за ноутбуком" width="1448" height="1086" fetchpriority="high">
+        <div class="star" aria-hidden="true">✳</div>
       </div>
     </section>
-    <div class="proof-strip" aria-label="Проекты в цифрах"><div><strong>5</strong><span>проектов<br>ML, RAG, речь, инфраструктура и строительство</span></div><div><strong>6 мес.</strong><span>опыта разработки<br>личных проектов</span></div></div>
-    <div class="section-lead"><span class="eyebrow">SELECTED WORK / 2025–2026</span><p>Идеи, доведённые<br>до инженерных решений.</p><a href="https://github.com/Arhons" target="_blank" rel="noopener noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a></div>
-<section class="section" id="experience">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" aria-hidden="true">1</div>
-            <h2 class="card-title">Избранные проекты</h2>
-          </div>
-          <div class="card-content">
-            <div class="timeline">
-              <div class="timeline-item">
-                <p class="experience-group-label">Личный проект</p>
-                <div class="timeline-header">
-                  <div>
-                    <div class="timeline-role">Распознавание речи на CPU</div>
-                  </div>
-                  <div class="timeline-period">2026 · Speech AI</div>
-                </div>
-                <div class="timeline-desc">
-                  <p>
-                    Разработал full-stack веб-сервис для автоматического распознавания речи и определения спикеров
-                    в аудиозаписях длительностью до 2–3 часов. Сервис оптимизирован для работы на CPU без GPU
-                    с ограничением в 8 ГБ оперативной памяти.
-                  </p>
-                  <p class="timeline-duties-intro">Ключевые задачи и решения:</p>
-                  <ul>
-                    <li>спроектировал и реализовал backend на <strong>FastAPI</strong> с асинхронной обработкой задач и потоковой передачей прогресса через Server-Sent Events (SSE)</li>
-                    <li>построил пайплайн обработки на базе <strong>faster-whisper</strong> (транскрибация) и <strong>Silero VAD</strong> (детекция речи), применив последовательную загрузку/выгрузку моделей для снижения пикового потребления памяти на ~40%</li>
-                    <li>реализовал лёгкую альтернативу pyannote.audio: связку VAD + извлечение MFCC-признаков + кластеризацию (<strong>scikit-learn</strong>) с автоматической оценкой качества разделения спикеров (silhouette score)</li>
-                    <li>разработал фронтенд с drag-and-drop загрузкой, прогресс-баром и таймером обработки в реальном времени</li>
-                    <li>добавил экспорт результатов в форматы TXT, SRT и JSON</li>
-                  </ul>
-                </div>
-              </div>
-              <article class="timeline-item" id="site-outreach" aria-labelledby="site-outreach-title">
-                <p class="experience-group-label">Инфраструктура</p>
-                <div class="timeline-header">
-                  <h3 class="timeline-role" id="site-outreach-title">Site Outreach</h3>
-                </div>
-                <div class="timeline-desc">
-                  <p class="timeline-duties-intro"><strong>Платформа запуска и обслуживания сайтов малого бизнеса</strong></p>
-                  <p><strong>Роль:</strong> сооснователь, разработка инфраструктуры проекта</p>
-                  <p>Платформа автоматизирует путь от персонального демосайта до запуска сайта клиента. Начали с детейлинг-студий: команда собирает данные о компании, готовит демосайт и видео для продажи, а после сделки бизнес получает сайт и админку.</p>
-                  <p>Спроектировал развёртывание после оплаты, размещение нескольких клиентов на одном сервере, сохранение заявок при сбоях и восстановление из резервных копий.</p>
-                  <p><strong>Стек:</strong> Linux, Docker Compose, Caddy, PostgreSQL, Next.js, Payload CMS, HTTPS API, Timeweb S3, <code>pg_dump</code>, restic.</p>
-                  <details class="project-details">
-                    <summary>Мой вклад и статус проекта</summary>
-                    <p>В целевой подписочной модели заявки с сайта поступают в Telegram, где владелец может связаться с клиентом, записать его или поставить напоминание. Предусмотрели две модели монетизации: подписку с размещением на нашей инфраструктуре и выкуп с переносом сайта, админки и данных на сервер клиента.</p>
-                    <ul>
-                      <li><strong>Спроектировал развёртывание после оплаты.</strong> Сделка создаёт одну задачу на запуск. После подтверждения оплаты система выбирает подготовленный VPS с запасом CPU, памяти и диска, резервирует место и закрепляет сервер за бизнесом. При сбое повтор продолжает то же развёртывание, не создаёт второй контур и не перезаписывает клиентские данные.</li>
-                      <li><strong>Определил архитектуру размещения нескольких клиентов на одном VPS.</strong> Для каждого бизнеса предусмотрел отдельный комплект из сайта на Next.js, админки на Payload CMS и PostgreSQL, со своими сетями, томами и учётными данными. Caddy, мониторинг и агенты резервного копирования общие. Заложил ориентир в 10 активных контуров на сервер с обязательной проверкой нагрузки.</li>
-                      <li><strong>Спроектировал маршрутизацию через Caddy.</strong> Несколько доменов могут указывать на один IP. Caddy направляет запрос по имени домена в нужный контур: публичный адрес ведёт на сайт, технический — в админку. Сайт читает данные через внутренний API, а PostgreSQL и служебные порты остаются внутри сети. Предусмотрел проверку конфигурации Caddy и автоматическое обслуживание HTTPS.</li>
-                      <li><strong>Проработал сохранение заявок при сбоях.</strong> Заявка и событие для отправки в центр записываются в одной транзакции в базе клиента. Если связь с центром пропадает, сайт продолжает принимать заявки. После восстановления связи очередь доставляет накопившиеся события, а их идентификаторы защищают от повторной обработки.</li>
-                      <li><strong>Разработал схему резервного копирования и восстановления.</strong> Для центральной базы заложил часовой цикл, для клиентских баз и медиа — четырёхчасовой. Копии хранятся в приватном Timeweb S3 вне рабочих VPS. Описал восстановление на чистом сервере и критерии переключения DNS: сайт открывается, вход в админку работает, тестовая заявка сохраняется.</li>
-                    </ul>
-                    <p><strong>Что можно показать:</strong> эталонный сайт «Формула Блеска», конфигурацию Caddy, Docker Compose и скрипты PostgreSQL с пробным восстановлением. Автоматический запуск от оплаты до выдачи доступа, нагрузку десяти контуров и восстановление целого VPS из S3 спроектировали. Эти сценарии требуют сквозной проверки.</p>
-                  </details>
-                </div>
-              </article>
-              <div class="timeline-item">
-                <p class="experience-group-label">Личный проект</p>
-                <div class="timeline-header">
-                  <div>
-                    <div class="timeline-role">Рекомендательная система</div>
-                  </div>
-                  <div class="timeline-period">2025</div>
-                </div>
-                <div class="timeline-desc">
-                  <p class="timeline-duties-intro">Разрабатывал recsys-сервис по рекомендации постов в соцсети пользователям:</p>
-                  <ul>
-                    <li>5 млн действий пользователей</li>
-                    <li>предобработка данных, векторизация с помощью tf-idf, алгоритмы сжатия и кластеризации</li>
-                    <li>content-based подход</li>
-                    <li>модель градиентного бустинга</li>
-                    <li>метрика ROC AUC</li>
-                  </ul>
-                </div>
-              </div>
-              <article class="timeline-item" id="build-cycle-audit" aria-labelledby="build-cycle-audit-title">
-                <p class="experience-group-label">Строительная аналитика</p>
-                <div class="timeline-header">
-                  <h3 class="timeline-role" id="build-cycle-audit-title">Аудитор инвестиционно-строительного цикла</h3>
-                </div>
-                <div class="timeline-desc">
-                  <p><strong>Роль</strong> — разработка сервиса.</p>
-                  <p>Разработал веб-сервис, который по ссылке на корпус на наш.дом.рф собирает открытые документы и восстанавливает путь дома от оформления участка до ввода в эксплуатацию и кадастрового учёта.</p>
-                  <p>Отчёт показывает, какие этапы заняли больше эталонного срока и насколько. Для подтверждённых дат можно открыть первоисточник, а пробелы отмечаются в отчёте.</p>
-                  <p><strong>Стек</strong> — Python, pdfplumber, Tesseract OCR, Playwright, SQLite.</p>
-                  <details class="project-details">
-                    <summary>Мой вклад и статус проекта</summary>
-                    <ul>
-                      <li><strong>Собрал обработку открытых документов.</strong> Сервис разбирает проектные декларации и разрешительные документы, распознаёт сканы и подбирает документы к корпусу по адресу и реквизитам.</li>
-                      <li><strong>Реализовал расчёт сроков по этапам.</strong> Сервис сопоставляет даты между источниками. Когда в документе указан только месяц или квартал, длительность показывается диапазоном.</li>
-                      <li><strong>Сделал фоновый сбор и выгрузку.</strong> Сбор продолжается после закрытия вкладки. Недостающие PDF можно загрузить вручную, а готовый отчёт и документы скачать в ZIP.</li>
-                    </ul>
-                    <p><strong>Статус</strong> — рабочий прототип. Разбор документов, расчёт этапов и выгрузка отчёта проверены на реальных данных. Полнота автоматического сбора зависит от доступности открытых реестров и документов.</p>
-                  </details>
-                </div>
-              </article>
-              <article class="timeline-item" id="rag-pdd" aria-labelledby="rag-pdd-title">
-                <div>
-                  <p class="experience-group-label">Личный проект</p>
-                  <div class="timeline-header">
-                    <h3 class="timeline-role" id="rag-pdd-title">Ответы по ПДД с RAG</h3>
-                    <div class="timeline-period">2025</div>
-                  </div>
-                </div>
-                <div class="timeline-desc">
-                  <p class="timeline-duties-intro">Проектировал QA-систему на основе RAG для вопросов по ПДД РФ</p>
-                  <ul>
-                    <li>интегрировал систему с <strong>GigaChat API</strong>: реализовал взаимодействие RAG-пайплайна с языковой моделью для формирования ответов на пользовательские запросы по нормативной базе ПДД</li>
-                    <li>подготовил корпус нормативных материалов, разбил документы на семантические фрагменты, построил векторный индекс для retrieval и организовал кэширование результатов для снижения задержки при повторных обращениях</li>
-                  </ul>
-                </div>
-              </article>
-              </div>
+    <section class="projects wrap" id="experience" tabindex="-1" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Личные проекты</h2>
+        <div class="switch" role="group" aria-label="Вид проектов" hidden>
+          <button data-view="cards" aria-pressed="false"><i class="cards-icon" aria-hidden="true"></i>Карточки</button>
+          <button data-view="list" aria-pressed="true"><i class="list-icon" aria-hidden="true"></i>Списком</button>
+        </div>
+      </div>
+      <div class="project-tabs" role="group" aria-label="Выбрать проект" hidden></div>
+      <div class="showcase">
+        <div class="deck" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <div class="controls">
+            <button type="button" aria-label="Предыдущий проект">←</button>
+            <output aria-hidden="true"></output>
+            <button type="button" aria-label="Следующий проект">→</button>
           </div>
         </div>
-      </section>
-<section class="section" id="about">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" aria-hidden="true">2</div>
-            <h2 class="card-title">Как я работаю с ИИ</h2>
-          </div>
-          <div class="card-content">
-
-            <div class="about-summary">
+        <div class="entries">
+          <article id="build-cycle-audit" data-tab="Аудитор ИСЦ" data-mark="ИСЦ" data-field="Аналитика" data-caption="Строительство" aria-labelledby="build-cycle-audit-title">
+            <div class="project-heading">
+              <p class="mono">Аналитика <span>/</span> Рабочий прототип</p>
+              <h3 id="build-cycle-audit-title">Аудитор инвестиционно-строительного цикла</h3>
+            </div>
+            <div class="description">
+              <p>Разработал веб-сервис, который по ссылке на корпус на наш.дом.рф собирает открытые документы и восстанавливает путь дома от оформления участка до ввода в эксплуатацию и кадастрового учёта.</p>
+              <p>Отчёт показывает, какие этапы заняли больше эталонного срока и насколько. Для подтверждённых дат можно открыть первоисточник, а пробелы отмечаются в отчёте.</p>
+              <p><strong>Стек</strong> — Python, pdfplumber, Tesseract OCR, Playwright, SQLite.</p>
+              <details class="project-details">
+                <summary>Сбор документов и расчёт сроков</summary>
+                <ul>
+                  <li><strong>Собрал обработку открытых документов.</strong> Сервис разбирает проектные декларации и разрешительные документы, распознаёт сканы и подбирает документы к корпусу по адресу и реквизитам.</li>
+                  <li><strong>Реализовал расчёт сроков по этапам.</strong> Сервис сопоставляет даты между источниками. Когда в документе указан только месяц или квартал, длительность показывается диапазоном.</li>
+                  <li><strong>Сделал фоновый сбор и выгрузку.</strong> Сбор продолжается после закрытия вкладки. Недостающие PDF можно загрузить вручную, а готовый отчёт и документы скачать в ZIP.</li>
+                </ul>
+                <p><strong>Статус</strong> — рабочий прототип. Разбор документов, расчёт этапов и выгрузка отчёта проверены на реальных данных. Полнота автоматического сбора зависит от доступности открытых реестров и документов.</p>
+              </details>
+            </div>
+          </article>
+          <article id="site-outreach" data-tab="Site Outreach" data-mark="SO" data-field="Инфраструктура" data-caption="Веб-платформа" aria-labelledby="site-outreach-title">
+            <div class="project-heading">
+              <p class="mono">Инфраструктура <span>/</span> Сооснователь</p>
+              <h3 id="site-outreach-title">Site Outreach</h3>
+            </div>
+            <div class="description">
+              <p class="timeline-duties-intro"><strong>Платформа запуска и обслуживания сайтов малого бизнеса</strong></p>
+              <p><strong>Роль:</strong> сооснователь, разработка инфраструктуры проекта</p>
+              <p>Платформа автоматизирует путь от персонального демосайта до запуска сайта клиента. Начали с детейлинг-студий: команда собирает данные о компании, готовит демосайт и видео для продажи, а после сделки бизнес получает сайт и админку.</p>
+              <p>Спроектировал развёртывание после оплаты, размещение нескольких клиентов на одном сервере, сохранение заявок при сбоях и восстановление из резервных копий.</p>
+              <p><strong>Стек:</strong> Linux, Docker Compose, Caddy, PostgreSQL, Next.js, Payload CMS, HTTPS API, Timeweb S3, <code>pg_dump</code>, restic.</p>
+              <details class="project-details">
+                <summary>Архитектура и статус проекта</summary>
+                <p>В целевой подписочной модели заявки с сайта поступают в Telegram, где владелец может связаться с клиентом, записать его или поставить напоминание. Предусмотрели две модели монетизации: подписку с размещением на нашей инфраструктуре и выкуп с переносом сайта, админки и данных на сервер клиента.</p>
+                <ul>
+                  <li><strong>Спроектировал развёртывание после оплаты.</strong> Сделка создаёт одну задачу на запуск. После подтверждения оплаты система выбирает подготовленный VPS с запасом CPU, памяти и диска, резервирует место и закрепляет сервер за бизнесом. При сбое повтор продолжает то же развёртывание, не создаёт второй контур и не перезаписывает клиентские данные.</li>
+                  <li><strong>Определил архитектуру размещения нескольких клиентов на одном VPS.</strong> Для каждого бизнеса предусмотрел отдельный комплект из сайта на Next.js, админки на Payload CMS и PostgreSQL, со своими сетями, томами и учётными данными. Caddy, мониторинг и агенты резервного копирования общие. Заложил ориентир в 10 активных контуров на сервер с обязательной проверкой нагрузки.</li>
+                  <li><strong>Спроектировал маршрутизацию через Caddy.</strong> Несколько доменов могут указывать на один IP. Caddy направляет запрос по имени домена в нужный контур: публичный адрес ведёт на сайт, технический — в админку. Сайт читает данные через внутренний API, а PostgreSQL и служебные порты остаются внутри сети. Предусмотрел проверку конфигурации Caddy и автоматическое обслуживание HTTPS.</li>
+                  <li><strong>Проработал сохранение заявок при сбоях.</strong> Заявка и событие для отправки в центр записываются в одной транзакции в базе клиента. Если связь с центром пропадает, сайт продолжает принимать заявки. После восстановления связи очередь доставляет накопившиеся события, а их идентификаторы защищают от повторной обработки.</li>
+                  <li><strong>Разработал схему резервного копирования и восстановления.</strong> Для центральной базы заложил часовой цикл, для клиентских баз и медиа — четырёхчасовой. Копии хранятся в приватном Timeweb S3 вне рабочих VPS. Описал восстановление на чистом сервере и критерии переключения DNS: сайт открывается, вход в админку работает, тестовая заявка сохраняется.</li>
+                </ul>
+                <p><strong>Что можно показать:</strong> эталонный сайт «Формула Блеска», конфигурацию Caddy, Docker Compose и скрипты PostgreSQL с пробным восстановлением. Автоматический запуск от оплаты до выдачи доступа, нагрузку десяти контуров и восстановление целого VPS из S3 спроектировали. Эти сценарии требуют сквозной проверки.</p>
+              </details>
+            </div>
+          </article>
+          <article id="speech" data-tab="Распознавание речи" data-mark="ASR" data-field="Speech AI" data-caption="Аудио" aria-labelledby="speech-title">
+            <div class="project-heading">
+              <p class="mono">Speech AI <span>/</span> 2026</p>
+              <h3 id="speech-title">Распознавание речи на CPU</h3>
+            </div>
+            <div class="description">
               <p>
-                Специализируюсь на NLP и LLM: проектирую и разрабатываю AI-агентов для прикладных бизнес-задач —
-                от прототипа до интеграции в backend. Опираюсь на понимание архитектур Transformer, embeddings
-                и self-attention при выборе модели и построении пайплайнов.
+                Разработал full-stack веб-сервис для автоматического распознавания речи и определения спикеров
+                в аудиозаписях длительностью до 2–3 часов. Сервис оптимизирован для работы на CPU без GPU
+                с ограничением в 8 ГБ оперативной памяти.
               </p>
-              <p>
-                Разрабатываю логику агентов на <strong>LangGraph</strong> и LangChain:
-                agentic loop, паттерны <strong>ReAct</strong> и workflow-графы, <strong>tool calls</strong> и связку
-                с сервисами через <strong>API</strong>. Собираю и оптимизирую <strong>RAG</strong>-модули
-                (классический и agentic): векторный поиск, chunking, управление контекстом через
-                <strong>prompt engineering</strong> и <strong>context engineering</strong>.
-              </p>
-              <p>
-                Работаю с LLM API, inference (<strong>vLLM</strong>), дообучением и квантизацией моделей; опыт в
-                speech NLP (<strong>Whisper</strong>, diarization). Ускоряю цикл «идея → работающий агент» с
-                <strong>Codex</strong> и <strong>Claude Code</strong>. Стек: Git, Docker, SQL, FastAPI, PyTorch, Airflow.
-              </p>
-              <p>
-                Также занимался классическим ML: разработал recsys на основе content-based подхода.
-              </p>
+              <p>Снизил пиковое потребление памяти примерно на 40% за счёт последовательной загрузки и выгрузки моделей.</p>
+              <p class="print-only">Реализовал асинхронную обработку задач, передачу прогресса через SSE, разделение спикеров по акустическим признакам и выгрузку в TXT, SRT и JSON.</p>
+              <p><strong>Стек</strong> — FastAPI, faster-whisper, Silero VAD, scikit-learn.</p>
+              <details>
+              <summary>Обработка аудио и разделение спикеров</summary>
+              <ul>
+                <li>спроектировал и реализовал backend на <strong>FastAPI</strong> с асинхронной обработкой задач и потоковой передачей прогресса через Server-Sent Events (SSE)</li>
+                <li>построил пайплайн обработки на базе <strong>faster-whisper</strong> (транскрибация) и <strong>Silero VAD</strong> (детекция речи), применив последовательную загрузку/выгрузку моделей для снижения пикового потребления памяти на ~40%</li>
+                <li>реализовал лёгкую альтернативу pyannote.audio: связку VAD + извлечение MFCC-признаков + кластеризацию (<strong>scikit-learn</strong>) с автоматической оценкой качества разделения спикеров (silhouette score)</li>
+                <li>разработал фронтенд с drag-and-drop загрузкой, прогресс-баром и таймером обработки в реальном времени</li>
+                <li>добавил экспорт результатов в форматы TXT, SRT и JSON</li>
+              </ul>
+              </details>
             </div>
-
-          </div>
+          </article>
+          <article id="recsys" data-tab="Рекомендации" data-mark="ML" data-field="Machine Learning" data-caption="Рекомендации" aria-labelledby="recsys-title">
+            <div class="project-heading">
+              <p class="mono">Machine Learning <span>/</span> 2025</p>
+              <h3 id="recsys-title">Рекомендательная система</h3>
+            </div>
+            <div class="description">
+              <p>Разрабатывал сервис рекомендаций постов в социальной сети. Работал с выборкой из 5 млн действий пользователей.</p>
+              <p>Для подбора постов по содержанию использовал векторизацию текста с помощью TF-IDF, сжатие признаков и кластеризацию. Обучил модель градиентного бустинга и оценивал качество по ROC AUC.</p>
+            </div>
+          </article>
+          <article id="rag-pdd" data-tab="ПДД с RAG" data-mark="RAG" data-field="Языковые модели" data-caption="Поиск по ПДД" aria-labelledby="rag-pdd-title">
+            <div class="project-heading">
+              <p class="mono">Языковые модели <span>/</span> 2025</p>
+              <h3 id="rag-pdd-title">Ответы по ПДД с RAG</h3>
+            </div>
+            <div class="description">
+              <p class="timeline-duties-intro">Проектировал QA-систему на основе RAG для вопросов по ПДД РФ</p>
+              <ul>
+                <li>интегрировал систему с <strong>GigaChat API</strong>: реализовал взаимодействие RAG-пайплайна с языковой моделью для формирования ответов на пользовательские запросы по нормативной базе ПДД</li>
+                <li>подготовил корпус нормативных материалов, разбил документы на семантические фрагменты, построил векторный индекс для retrieval и организовал кэширование результатов для снижения задержки при повторных обращениях</li>
+              </ul>
+            </div>
+          </article>
         </div>
-      </section>
-<section class="section" id="skills">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" aria-hidden="true">3</div>
-            <h2 class="card-title">Навыки</h2>
+      </div>
+      <span class="sr" role="status"></span>
+    </section>
+    <section class="split wrap" id="skills">
+      <div>
+        <h2>Навыки</h2>
+        <p class="context">Выбери технологию с меткой ↗, чтобы увидеть, в каких проектах я её использовал.</p>
+        <div id="matches" aria-live="polite"></div>
+      </div>
+      <div class="tree">
+        <div class="tree-bar"><span class="mono">skills/</span><button hidden>Свернуть всё</button></div>
+        <details open>
+          <summary>ИИ-агенты</summary>
+          <div class="tools">
+            <span>LangGraph</span>
+            <span>LangChain</span>
+            <span>ReAct</span>
+            <span>Plan-and-Execute</span>
+            <span>Tool calls</span>
+            <span>Agentic loop</span>
           </div>
-          <div class="card-content">
-            <div class="skills-grid">
-              <div class="skill-group">
-                <div class="skill-group-title">Языки и инструменты</div>
-                <div class="skill-tags">
-                  <span class="skill-tag highlight">Python</span>
-                  <span class="skill-tag highlight">Git</span>
-                  <span class="skill-tag highlight">Docker</span>
-                  <span class="skill-tag">SQL</span>
-                  <span class="skill-tag">FastAPI</span>
-                  <span class="skill-tag">Airflow</span>
-                  <span class="skill-tag">scikit-learn</span>
-                  <span class="skill-tag">PyTorch</span>
-                  <span class="skill-tag">SQLAlchemy</span>
-                  <span class="skill-tag">Codex</span>
-                  <span class="skill-tag">Claude Code</span>
-                </div>
-              </div>
-              <div class="skill-group">
-                <div class="skill-group-title">LLM / NLP</div>
-                <div class="skill-tags">
-                  <span class="skill-tag highlight">LLM API</span>
-                  <span class="skill-tag">Prompt engineering</span>
-                  <span class="skill-tag">Context engineering</span>
-                  <span class="skill-tag">Embeddings</span>
-                  <span class="skill-tag">Transformer</span>
-                  <span class="skill-tag">Self-attention</span>
-                  <span class="skill-tag">vLLM</span>
-                  <span class="skill-tag">Fine-tuning</span>
-                  <span class="skill-tag">Quantization</span>
-                  <span class="skill-tag">Whisper</span>
-                  <span class="skill-tag">Diarization</span>
-                </div>
-              </div>
-              <div class="skill-group">
-                <div class="skill-group-title">AI-агенты</div>
-                <div class="skill-tags">
-                  <span class="skill-tag highlight">LangGraph</span>
-                  <span class="skill-tag highlight">LangChain</span>
-                  <span class="skill-tag">ReAct</span>
-                  <span class="skill-tag">Plan-and-Execute</span>
-                  <span class="skill-tag highlight">Tool calls</span>
-                  <span class="skill-tag">Agentic loop</span>
-                </div>
-              </div>
-              <div class="skill-group">
-                <div class="skill-group-title">RAG</div>
-                <div class="skill-tags">
-                  <span class="skill-tag highlight">Classic RAG</span>
-                  <span class="skill-tag highlight">Agentic RAG</span>
-                  <span class="skill-tag">Vector search</span>
-                  <span class="skill-tag">Qdrant</span>
-                  <span class="skill-tag">Chunking strategies</span>
-                </div>
-              </div>
-            </div>
+        </details>
+        <details open>
+          <summary>Backend</summary>
+          <div class="tools">
+            <button data-projects="build-cycle-audit speech" aria-pressed="false">Python</button>
+            <button data-projects="speech" aria-pressed="false">FastAPI</button>
+            <span>SQL</span>
+            <span>SQLAlchemy</span>
+            <button data-projects="site-outreach" aria-pressed="false">PostgreSQL</button>
+            <button data-projects="build-cycle-audit" aria-pressed="false">SQLite</button>
+            <span>Git</span>
           </div>
+        </details>
+        <details open>
+          <summary>LLM и поиск</summary>
+          <div class="tools">
+            <button data-projects="rag-pdd" aria-pressed="false">LLM API</button>
+            <button data-projects="rag-pdd" aria-pressed="false">GigaChat API</button>
+            <span>Embeddings</span>
+            <span>Transformer</span>
+            <span>Self-attention</span>
+            <span>vLLM</span>
+            <span>Fine-tuning</span>
+            <span>Quantization</span>
+            <button data-projects="rag-pdd" aria-pressed="false">Classic RAG</button>
+            <span>Agentic RAG</span>
+            <button data-projects="rag-pdd" aria-pressed="false">Vector search</button>
+            <span>Qdrant</span>
+            <button data-projects="rag-pdd" aria-pressed="false">Chunking</button>
+            <span>Prompt engineering</span>
+            <span>Context engineering</span>
+          </div>
+        </details>
+        <details open>
+          <summary>Данные и речь</summary>
+          <div class="tools">
+            <span>PyTorch</span>
+            <button data-projects="speech" aria-pressed="false">scikit-learn</button>
+            <button data-projects="speech" aria-pressed="false">Whisper</button>
+            <button data-projects="speech" aria-pressed="false">Diarization</button>
+            <button data-projects="build-cycle-audit" aria-pressed="false">Tesseract OCR</button>
+            <span>Airflow</span>
+            <button data-projects="build-cycle-audit" aria-pressed="false">Playwright</button>
+          </div>
+        </details>
+        <details open>
+          <summary>Инфраструктура</summary>
+          <div class="tools">
+            <button data-projects="site-outreach" aria-pressed="false">Linux</button>
+            <button data-projects="site-outreach" aria-pressed="false">Docker</button>
+            <button data-projects="site-outreach" aria-pressed="false">Docker Compose</button>
+            <button data-projects="site-outreach" aria-pressed="false">Caddy</button>
+            <button data-projects="site-outreach" aria-pressed="false">Timeweb S3</button>
+            <button data-projects="site-outreach" aria-pressed="false">restic</button>
+          </div>
+        </details>
+        <details open>
+          <summary>Инструменты ИИ</summary>
+          <div class="tools">
+            <span>Codex</span>
+            <span>Claude Code</span>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="about" class="split wrap">
+      <div>
+        <h2>Как я работаю с ИИ</h2>
+        <p class="context">Специализируюсь на обработке естественного языка и больших языковых моделях. Проектирую агентов, подключаю поиск по знаниям и интегрирую модели в сервисы.</p>
+        <p class="print-only">Прохожу путь от анализа задачи и исследования данных до проектирования, реализации, ревью, тестирования и развёртывания. Использую Codex и Claude Code для работы с кодом и тестами.</p>
+      </div>
+      <div class="process">
+        <details name="process" open>
+          <summary>Анализ задачи</summary>
+          <p>Уточняю, кто будет пользоваться сервисом и какое решение человек примет по результату. Для Аудитора это поиск этапов, где строительство вышло за эталонный срок.</p>
+        </details>
+        <details name="process">
+          <summary>Исследование</summary>
+          <p>Проверяю исходные данные на реальных примерах. В строительных документах даты встречаются с точностью до дня, месяца или квартала. От этого зависит способ расчёта.</p>
+        </details>
+        <details name="process">
+          <summary>Архитектура</summary>
+          <p>Выбираю модель и способ интеграции с сервером. В агентных сервисах описываю логику через графы LangGraph, подключаю инструменты и внешние API.</p>
+        </details>
+        <details name="process">
+          <summary>Реализация</summary>
+          <p>Использую Codex и Claude Code для работы с кодом и тестами. Для поиска по знаниям настраиваю обработку документов, векторный поиск и передачу контекста модели.</p>
+        </details>
+        <details name="process">
+          <summary>Ревью</summary>
+          <p>Проверяю изменения по частям. Отдельно смотрю, что произойдёт при ошибке API, повторном запуске или неполных данных.</p>
+        </details>
+        <details name="process">
+          <summary>Тестирование</summary>
+          <p>Сверяю результат с исходными документами и проверяю пользовательский сценарий целиком. В Аудиторе это путь от ссылки на дом до выгрузки отчёта.</p>
+        </details>
+        <details name="process">
+          <summary>Развёртывание</summary>
+          <p>Проверяю запуск сервиса, доступность интерфейса и сохранность данных при перезапуске. Для длительных операций проверяю восстановление фоновых задач.</p>
+        </details>
+      </div>
+    </section>
+    <section class="split wrap" id="education">
+      <h2>Образование</h2>
+      <div class="records">
+        <div>
+          <p class="mono">2024–2026 / НИТУ МИСИС</p>
+          <h3>Искусственный интеллект и машинное обучение</h3>
+          <p>Магистратура · Институт компьютерных наук</p>
         </div>
-      </section>
-<section class="section" id="education">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" aria-hidden="true">4</div>
-            <h2 class="card-title">Образование</h2>
-          </div>
-          <div class="card-content">
-            <div class="edu-item">
-
-              <div>
-                <div class="edu-degree">Бакалавриат</div>
-                <div class="edu-major">Институт компьютерных наук, прикладная математика</div>
-                <div class="edu-school">НИТУ МИСиС</div>
-                <div class="edu-period">2020-2024</div>
-              </div>
-            </div>
-            <div class="edu-item">
-
-              <div>
-                <div class="edu-degree">Магистратура</div>
-                <div class="edu-major">Институт компьютерных наук, искусственный интеллект и машинное обучение</div>
-                <div class="edu-school">НИТУ МИСиС</div>
-                <div class="edu-period">2024-2026</div>
-              </div>
-            </div>
-          </div>
+        <div>
+          <p class="mono">2020–2024 / НИТУ МИСИС</p>
+          <h3>Прикладная математика</h3>
+          <p>Бакалавриат · Институт компьютерных наук</p>
         </div>
-      </section>
-<section class="section" id="position">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" aria-hidden="true">5</div>
-            <h2 class="card-title">Следующий шаг</h2>
-          </div>
-          <div class="card-content">
-            <div class="position-grid">
-              <div class="position-item">
-                <div class="position-label">Должность</div>
-                <div class="position-value">LLM Engineer / AI Agents Developer</div>
-              </div>
-              <div class="position-item">
-                <div class="position-label">Занятость</div>
-                <div class="position-value">Полная занятость</div>
-              </div>
-              <div class="position-item">
-                <div class="position-label">Формат работы</div>
-                <div class="position-value">Не имеет значения</div>
-              </div>
-              <div class="position-item">
-                <div class="position-label">График</div>
-                <div class="position-value">Полный день</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-<section class="section" id="additional">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" aria-hidden="true">6</div>
-            <h2 class="card-title">За пределами кода</h2>
-          </div>
-          <div class="card-content">
-            <div class="info-list">
-              <div class="info-item">
-                <span class="info-label">Языки</span>
-                <span class="info-value">Русский — родной, English — B2</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">GitHub</span>
-                <span class="info-value"><a href="https://github.com/Arhons" target="_blank" rel="noopener noreferrer">github.com/Arhons</a></span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">Город</span>
-                <span class="info-value">Москва</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">Переезд</span>
-                <span class="info-value">Возможен</span>
-              </div>
-            </div>
-
-            <div class="additional-subsection" id="achievements">
-              <div class="card-header">
-                <div class="card-icon" aria-hidden="true">7</div>
-                <h2 class="card-title">Достижения и практика</h2>
-              </div>
-              <div class="achievements-grid">
-                <div class="achievement-item">
-
-                  <div>
-                    <div class="achievement-title">Garpix</div>
-                    <div class="achievement-desc">GLS-хакатон «Алгоритмы для логистики» в номинации «Задача о рюкзаке»</div>
-                  </div>
-                </div>
-                <div class="achievement-item">
-
-                  <div>
-                    <div class="achievement-title">Педагогическая практика</div>
-                    <div class="achievement-desc">Координировал студентов младших курсов в решении задачи построения LLM-сервиса, составлял документацию к проекту в формате Doxygen</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    <footer class="contact" id="contact"><div><span class="eyebrow">ДАВАЙТЕ ЗНАКОМИТЬСЯ</span><h2>Есть задача<br>для <em>меня?</em></h2><p>Ищу роль LLM Engineer / AI Agents Developer.<br>Полная занятость. Готов обсудить ваш проект.</p></div><div class="contact-links"><a href="https://t.me/arhonx" target="_blank" rel="noopener noreferrer"><span>Telegram</span>@arhonx <b aria-hidden="true">↗</b></a><a href="mailto:nasibovmisha2001@mail.ru"><span>Email</span>nasibovmisha2001@mail.ru <b aria-hidden="true">↗</b></a><a href="tel:+79645683322"><span>Телефон</span>+7 (964) 568-33-22 <b aria-hidden="true">↗</b></a><a href="https://github.com/Arhons" target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/Arhons <b aria-hidden="true">↗</b></a></div></footer>
+      </div>
+    </section>
+    <section class="split wrap" id="achievements">
+      <h2>Достижения и практика</h2>
+      <div class="records">
+        <div><h3>Garpix</h3><p>GLS-хакатон «Алгоритмы для логистики» в номинации «Задача о рюкзаке».</p></div>
+        <div><h3>Педагогическая практика</h3><p>Координировал работу студентов младших курсов над LLM-сервисом, составлял документацию в формате Doxygen.</p></div>
+      </div>
+    </section>
   </main>
-  <div class="site-footer"><span>Михаил Насибов <span aria-hidden="true">/</span> Резюме</span><a href="#main">В начало ↑</a></div>
+  <footer id="contact">
+    <div class="split wrap">
+      <div id="position">
+        <h2>Связаться <em>со мной</em></h2>
+        <p>Ищу роль LLM Engineer / AI Agents Developer. Полная занятость, полный день. Рассматриваю любой формат работы и переезд.</p>
+        <p id="additional">Русский — родной · Английский — B2</p>
+      </div>
+      <div class="links">
+        <a href="https://t.me/arhonx">Telegram <span>@arhonx ↗</span></a>
+        <a href="mailto:nasibovmisha2001@mail.ru">Email <span>nasibovmisha2001@mail.ru ↗</span></a>
+        <a href="tel:+79645683322">Телефон <span>+7 (964) 568-33-22 ↗</span></a>
+        <a href="https://github.com/Arhons">GitHub <span>github.com/Arhons ↗</span></a>
+      </div>
+    </div>
+    <div class="bottom wrap"><button data-print>Резюме / PDF ↓</button><a href="#main">В начало ↑</a></div>
+  </footer>
 </body>
 </html>
