@@ -105,7 +105,7 @@
               <p><strong>Роль:</strong> сооснователь, разработка инфраструктуры проекта</p>
               <p>Платформа автоматизирует путь от персонального демосайта до запуска сайта клиента. Начали с детейлинг-студий: команда собирает данные о компании, готовит демосайт и видео для продажи, а после сделки бизнес получает сайт и админку.</p>
               <p>Спроектировал развёртывание после оплаты, размещение нескольких клиентов на одном сервере, сохранение заявок при сбоях и восстановление из резервных копий.</p>
-              <p><strong>Стек:</strong> Linux, Docker Compose, Caddy, PostgreSQL, Next.js, Payload CMS, HTTPS API, Timeweb S3, <code>pg_dump</code>, restic.</p>
+              <p><strong>Стек</strong> — Docker Compose, Caddy, PostgreSQL, Next.js, Payload CMS, S3, restic.</p>
               <details class="project-details">
                 <summary>Архитектура и статус проекта</summary>
                 <p>В целевой подписочной модели заявки с сайта поступают в Telegram, где владелец может связаться с клиентом, записать его или поставить напоминание. Предусмотрели две модели монетизации: подписку с размещением на нашей инфраструктуре и выкуп с переносом сайта, админки и данных на сервер клиента.</p>
@@ -114,7 +114,7 @@
                   <li><strong>Определил архитектуру размещения нескольких клиентов на одном VPS.</strong> Для каждого бизнеса предусмотрел отдельный комплект из сайта на Next.js, админки на Payload CMS и PostgreSQL, со своими сетями, томами и учётными данными. Caddy, мониторинг и агенты резервного копирования общие. Заложил ориентир в 10 активных контуров на сервер с обязательной проверкой нагрузки.</li>
                   <li><strong>Спроектировал маршрутизацию через Caddy.</strong> Несколько доменов могут указывать на один IP. Caddy направляет запрос по имени домена в нужный контур: публичный адрес ведёт на сайт, технический — в админку. Сайт читает данные через внутренний API, а PostgreSQL и служебные порты остаются внутри сети. Предусмотрел проверку конфигурации Caddy и автоматическое обслуживание HTTPS.</li>
                   <li><strong>Проработал сохранение заявок при сбоях.</strong> Заявка и событие для отправки в центр записываются в одной транзакции в базе клиента. Если связь с центром пропадает, сайт продолжает принимать заявки. После восстановления связи очередь доставляет накопившиеся события, а их идентификаторы защищают от повторной обработки.</li>
-                  <li><strong>Разработал схему резервного копирования и восстановления.</strong> Для центральной базы заложил часовой цикл, для клиентских баз и медиа — четырёхчасовой. Копии хранятся в приватном Timeweb S3 вне рабочих VPS. Описал восстановление на чистом сервере и критерии переключения DNS: сайт открывается, вход в админку работает, тестовая заявка сохраняется.</li>
+                  <li><strong>Разработал схему резервного копирования и восстановления.</strong> Для центральной базы заложил часовой цикл, для клиентских баз и медиа — четырёхчасовой. Копии хранятся в приватном хранилище S3 вне рабочих VPS. Описал восстановление на чистом сервере и критерии переключения DNS: сайт открывается, вход в админку работает, тестовая заявка сохраняется.</li>
                 </ul>
                 <p><strong>Что можно показать:</strong> эталонный сайт «Формула Блеска», конфигурацию Caddy, Docker Compose и скрипты PostgreSQL с пробным восстановлением. Автоматический запуск от оплаты до выдачи доступа, нагрузку десяти контуров и восстановление целого VPS из S3 спроектировали. Эти сценарии требуют сквозной проверки.</p>
               </details>
@@ -152,8 +152,13 @@
               <h3 id="recsys-title">Рекомендательная система</h3>
             </div>
             <div class="description">
-              <p>Разрабатывал сервис рекомендаций постов в социальной сети. Работал с выборкой из 5 млн действий пользователей.</p>
-              <p>Для подбора постов по содержанию использовал векторизацию текста с помощью TF-IDF, сжатие признаков и кластеризацию. Обучил модель градиентного бустинга и оценивал качество по ROC AUC.</p>
+              <p>Разрабатывал сервис персональных рекомендаций для социальной сети. Он подбирал посты, похожие по содержанию на те, которыми пользователь интересовался раньше.</p>
+              <ul>
+                <li>Обработал данные о <strong>5 млн действий пользователей</strong> и подготовил выборку для обучения модели.</li>
+                <li>Преобразовал тексты постов в числовые векторы с помощью TF-IDF. Уменьшил размерность признаков и сгруппировал похожие посты с помощью кластеризации.</li>
+                <li>Обучил модель градиентного бустинга для ранжирования постов. Качество модели оценивал по метрике ROC AUC.</li>
+              </ul>
+              <p><strong>Стек</strong> — Python, FastAPI, SQLAlchemy, Boosting, TF-IDF, Content-Based Filtering.</p>
             </div>
           </article>
           <article id="rag-pdd" data-tab="ПДД с RAG" data-mark="RAG" data-field="Языковые модели" data-caption="Поиск по ПДД" aria-labelledby="rag-pdd-title">
@@ -195,10 +200,10 @@
         <details open>
           <summary>Backend</summary>
           <div class="tools">
-            <button data-projects="build-cycle-audit speech" aria-pressed="false">Python</button>
-            <button data-projects="speech" aria-pressed="false">FastAPI</button>
+            <button data-projects="build-cycle-audit speech recsys" aria-pressed="false">Python</button>
+            <button data-projects="speech recsys" aria-pressed="false">FastAPI</button>
             <span>SQL</span>
-            <span>SQLAlchemy</span>
+            <button data-projects="recsys" aria-pressed="false">SQLAlchemy</button>
             <button data-projects="site-outreach" aria-pressed="false">PostgreSQL</button>
             <button data-projects="build-cycle-audit" aria-pressed="false">SQLite</button>
             <span>Git</span>
@@ -228,6 +233,9 @@
           <summary>Данные и речь</summary>
           <div class="tools">
             <span>PyTorch</span>
+            <button data-projects="recsys" aria-pressed="false">Boosting</button>
+            <button data-projects="recsys" aria-pressed="false">TF-IDF</button>
+            <button data-projects="recsys" aria-pressed="false">Content-Based Filtering</button>
             <button data-projects="speech" aria-pressed="false">scikit-learn</button>
             <button data-projects="speech" aria-pressed="false">Whisper</button>
             <button data-projects="speech" aria-pressed="false">Diarization</button>
@@ -239,11 +247,10 @@
         <details open>
           <summary>Инфраструктура</summary>
           <div class="tools">
-            <button data-projects="site-outreach" aria-pressed="false">Linux</button>
             <button data-projects="site-outreach" aria-pressed="false">Docker</button>
             <button data-projects="site-outreach" aria-pressed="false">Docker Compose</button>
             <button data-projects="site-outreach" aria-pressed="false">Caddy</button>
-            <button data-projects="site-outreach" aria-pressed="false">Timeweb S3</button>
+            <button data-projects="site-outreach" aria-pressed="false">S3</button>
             <button data-projects="site-outreach" aria-pressed="false">restic</button>
           </div>
         </details>
