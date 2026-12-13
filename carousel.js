@@ -68,7 +68,43 @@ function createProjectDeck(canvas, projects, onSelect, motionAllowed) {
     brush.fillText(caption.toUpperCase(), 48, 920);
     brush.textAlign = 'right';
     brush.fillText(String(index + 1).padStart(2, '0'), 748, 73);
-    return cover;
+    return { cover, flare: makeFlare(cover), mid, light };
+  }
+
+  // Bake the soft, colour-separated version once per cover. Only the outer
+  // columns sample it, so the lettering in the middle stays sharp.
+  const flareScale = .14;
+  const padding = 8;
+  function makeFlare(cover) {
+    const flare = document.createElement('canvas');
+    flare.width = Math.round(cover.width * flareScale) + 2 * padding;
+    flare.height = Math.round(cover.height * flareScale) + 2 * padding;
+    const { width, height } = flare;
+    const blur = flare.getContext('2d');
+    blur.imageSmoothingQuality = 'high';
+    blur.filter = 'blur(1.8px) brightness(1.2)';
+    blur.drawImage(cover, padding, padding, width - 2 * padding, height - 2 * padding);
+    blur.filter = 'none';
+
+    // Scale each channel about the optical centre to give highlights a fringe.
+    const layer = flare.cloneNode();
+    const tint = layer.getContext('2d');
+    const result = flare.cloneNode();
+    const mix = result.getContext('2d');
+    mix.globalCompositeOperation = 'lighter';
+    for (const [channel, scale] of [['#f00', 1.08], ['#0f0', 1], ['#00f', .94]]) {
+      tint.globalCompositeOperation = 'source-over';
+      tint.clearRect(0, 0, width, height);
+      tint.drawImage(flare, 0, 0);
+      tint.drawImage(flare, width * (1 - scale) / 2, height * (1 - scale) / 2, width * scale, height * scale);
+      tint.globalCompositeOperation = 'multiply';
+      tint.fillStyle = channel;
+      tint.fillRect(0, 0, width, height);
+      mix.drawImage(layer, 0, 0);
+    }
+    mix.globalCompositeOperation = 'destination-in';
+    mix.drawImage(flare, 0, 0);
+    return result;
   }
 
   // Card widths are world units. The outer edge travels backwards first.
@@ -99,7 +135,22 @@ function createProjectDeck(canvas, projects, onSelect, motionAllowed) {
   const focal = 2.87;
   let unit;
   let columns = [];
-  function drawCover(cover, offset) {
+  function glow(x, y, radiusX, radiusY, mid, light, strength) {
+    context.save();
+    context.translate(x, y);
+    context.scale(radiusX, radiusY);
+    const gradient = context.createRadialGradient(0, 0, 0, 0, 0, 1);
+    gradient.addColorStop(0, light + 'd0');
+    gradient.addColorStop(.48, mid + '84');
+    gradient.addColorStop(.8, mid + '20');
+    gradient.addColorStop(1, mid + '00');
+    context.globalAlpha = strength;
+    context.fillStyle = gradient;
+    context.fillRect(-1, -1, 2, 2);
+    context.restore();
+  }
+
+  function drawCover({ cover, flare, mid, light }, offset) {
     const distance = Math.abs(offset);
     if (distance >= 1.5) return;
     const [x, z, degrees] = poseAt(distance);
@@ -113,19 +164,39 @@ function createProjectDeck(canvas, projects, onSelect, motionAllowed) {
     const span = right - left;
     if (Math.abs(span) * unit < .5) return;
 
+    // Reflections follow the front face and disappear as it turns edge-on.
+    if (span > 0) {
+      const cx = canvas.width / 2 + (left + right) * unit / 2;
+      const radius = unit * (.09 + .84 * span);
+      for (const y of [.065, .935]) {
+        glow(cx, y * canvas.height, radius, canvas.height * .071, mid, light, .74 * span);
+      }
+    }
+
     // Project the two vertical edges. A negative span naturally reveals the back.
     // Interpolate reciprocal depth so the lettering follows the plane in perspective.
     const sampleWidth = cover.width * scaleL * scaleR / (unit * Math.abs(span));
     for (let i = 0; i < columns.length; i++) {
-      const { ray, stretch } = columns[i];
+      const { ray, stretch, blur } = columns[i];
       const t = (ray - left) / span;
-      if (t < 0 || t > 1) continue;
+      const inside = t >= 0 && t <= 1;
+      if (!inside && (!blur || t < -.12 || t > 1.12)) continue;
       const scale = scaleL + (scaleR - scaleL) * t;
       const u = t * scaleR / scale;
       const h = 1.25 * unit * scale * stretch;
       const sample = Math.min(cover.width, sampleWidth / (scale * scale));
-      const sx = Math.min(cover.width - sample, Math.max(0, u * cover.width - sample / 2));
-      context.drawImage(cover, sx, 0, sample, cover.height, i, (canvas.height - h) / 2, 1, h);
+      const sx = u * cover.width - sample / 2;
+      const top = (canvas.height - h) / 2;
+      if (inside && blur < 1) {
+        context.globalAlpha = 1 - blur ** 4;
+        context.drawImage(cover, Math.min(cover.width - sample, Math.max(0, sx)), 0, sample, cover.height, i, top, 1, h);
+      }
+      if (blur > 0) {
+        const bleed = h * padding / (cover.height * flareScale);
+        context.globalAlpha = blur;
+        context.drawImage(flare, padding + sx * flareScale, 0, sample * flareScale, flare.height, i, top - bleed, 1, h + 2 * bleed);
+        context.globalAlpha = 1;
+      }
     }
   }
 
@@ -148,7 +219,9 @@ function createProjectDeck(canvas, projects, onSelect, motionAllowed) {
     columns = Array.from({length: canvas.width}, (_, i) => {
       const x = (i + .5 - canvas.width / 2) / unit;
       const edge = Math.max(0, (Math.abs(x) - 1) / .39);
-      return { ray: x - Math.sign(x) * .215 * edge ** 2, stretch: 1 + .43 * edge ** 1.6 };
+      const blend = Math.min(1, Math.max(0, (Math.abs(x) - .93) / .37));
+      const blur = blend * blend * (3 - 2 * blend);
+      return { ray: x - Math.sign(x) * .215 * edge ** 2, stretch: 1 + .43 * edge ** 1.6, blur };
     });
     paint();
   }
