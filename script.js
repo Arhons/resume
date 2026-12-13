@@ -55,6 +55,88 @@ motionButton.onclick = () => {
 motionPreference.onchange = () => setMotion(!motionPreference.matches && getPreference('resume-animation') !== 'off');
 
 const hero = document.querySelector('.hero');
+
+async function flyInHero() {
+  if (!root.classList.contains('intro-pending')) return;
+  if (root.classList.contains('paused') || !Element.prototype.animate) {
+    root.classList.remove('intro-pending');
+    return;
+  }
+
+  // Measure the actual line breaks and kerning. The original, accessible text
+  // stays in the layout throughout, including when fonts or viewport sizes change.
+  const layer = document.createElement('div');
+  layer.className = 'hero-flight';
+  layer.setAttribute('aria-hidden', 'true');
+  const events = new AbortController();
+  const finish = () => {
+    events.abort();
+    layer.remove();
+    root.classList.remove('intro-pending', 'intro-playing');
+  };
+  for (const [target, event] of [[window, 'beforeprint'], [window, 'pagehide'],
+    [motionButton, 'click'], [themeButton, 'click'], [motionPreference, 'change']]) {
+    target.addEventListener(event, finish, { signal: events.signal });
+  }
+
+  try {
+    await new Promise(requestAnimationFrame);
+    await document.fonts.ready;
+    if (!root.classList.contains('intro-pending') || hero.getBoundingClientRect().bottom <= 0) return;
+    window.addEventListener('resize', finish, { signal: events.signal });
+    const range = document.createRange();
+    const letters = [];
+    const lines = new Map();
+    const blocks = hero.querySelectorAll('.availability, h1, .role, .intro');
+    for (const block of blocks) {
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const style = getComputedStyle(node.parentElement);
+        const run = document.createElement('div');
+        for (const key of ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontVariationSettings', 'color', 'textTransform']) {
+          run.style[key] = style[key];
+        }
+        if (node.parentElement !== block) run.style.opacity = style.opacity;
+        layer.append(run);
+        for (let i = 0; i < node.length; i++) {
+          if (/\s/.test(node.data[i])) continue;
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const box = range.getBoundingClientRect();
+          const top = box.top + box.height / 2;
+          if (!lines.has(top)) lines.set(top, { order: lines.size, count: 0, right: 0 });
+          const line = lines.get(top);
+          line.right = box.right;
+          const letter = document.createElement('span');
+          letter.textContent = node.data[i];
+          letter.style.left = box.left + 'px';
+          letter.style.top = top + scrollY + 'px';
+          run.append(letter);
+          letters.push({ letter, line, box, index: line.count++ });
+        }
+      }
+    }
+    layer.style.height = hero.getBoundingClientRect().bottom + scrollY + 'px';
+    document.body.append(layer);
+    root.classList.replace('intro-pending', 'intro-playing');
+    // Send the farthest letters first so they never have to cross each other.
+    const flights = letters.map(({ letter, line, box, index }) => {
+      const stagger = Math.min(18, 170 / Math.max(1, line.count - 1));
+      const delay = line.order * 54 + (line.count - 1 - index) * stagger;
+      const travel = box.right + box.height * .25 + (line.right - box.right) * .55;
+      return letter.animate([
+        { transform: 'translateX(-' + travel + 'px)' },
+        { transform: 'translateX(0)' }
+      ], { duration: 510, delay, easing: 'cubic-bezier(.16,.66,.28,1)', fill: 'backwards' }).finished;
+    });
+    await Promise.allSettled(flights);
+  } finally {
+    finish();
+  }
+}
+flyInHero();
+
 hero.onpointermove = event => {
   if (root.classList.contains('paused') || event.pointerType !== 'mouse') return;
   const bounds = hero.getBoundingClientRect();

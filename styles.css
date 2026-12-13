@@ -313,10 +313,21 @@ footer h2 em { display: block; font-size: 1.18em }
 @keyframes arrive { from { opacity: 0; translate: 0 18px } }
 @keyframes slide { from { opacity: 0; translate: var(--from, 16px) 0 } }
 @media screen {
-  .hero-copy > *, .art { animation: arrive .68s var(--curve) backwards }
-  h1 { animation-delay: .06s }
-  .art, .role { animation-delay: .13s }
-  .intro, .actions { animation-delay: .19s }
+  :is(.intro-pending, .intro-playing) .hero-copy > :is(.availability, h1, .role, .intro) { opacity: 0 }
+  .intro-playing .hero-copy > .availability { opacity: 1; color: transparent; text-shadow: none }
+  .intro-playing .availability::before { animation: arrive .24s var(--curve) .58s backwards }
+  .hero-flight {
+    position: absolute;
+    inset: 0 0 auto;
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+    line-height: 0;
+    z-index: 1;
+  }
+  .hero-flight span { position: absolute; white-space: pre }
+  .art { animation: arrive .68s var(--curve) .13s backwards }
+  .actions { animation: arrive .68s var(--curve) .19s backwards }
   .cards article.selected { animation: slide .42s var(--curve) }
   details[open] > :not(summary) { animation: arrive .32s var(--curve) }
   html:not(.paused) { scroll-behavior: smooth }
@@ -410,6 +421,7 @@ footer h2 em { display: block; font-size: 1.18em }
   .tools button { color: inherit; font-weight: inherit; pointer-events: none }
 }
 @media print {
+  .hero-flight { display: none }
   @page { size: A4; margin: 13mm 15mm }
   :root, :root.dark, footer { --paper:white; --ink:black; --accent:#173e30; --muted:#242824; --line:#bbb; color-scheme: light }
   body { font: 10pt/1.35 Arial,sans-serif; color: black; background: white }
