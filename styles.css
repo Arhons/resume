@@ -206,7 +206,6 @@ h1 em { display: block; margin-left: .015em; font-size: 1.11em }
   transform: translateX(-51.5%);
   width: 124%;
   height: auto;
-  filter: grayscale(1) contrast(1.09);
 }
 .star { color: var(--accent); top: 13%; right: 3%; font: 400 clamp(44px, 5vw, 78px)/1 Arial; animation: spin 25s linear infinite }
 
