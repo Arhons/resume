@@ -140,6 +140,12 @@
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  #rag-pdd {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+  }
 }
 .project-details {
   border-top: 1px solid var(--line);
