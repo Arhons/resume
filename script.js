@@ -122,13 +122,13 @@ async function flyInHero() {
     root.classList.replace('intro-pending', 'intro-playing');
     // Send the farthest letters first so they never have to cross each other.
     const flights = letters.map(({ letter, line, box, index }) => {
-      const stagger = Math.min(34, 285 / Math.max(1, line.count - 1));
-      const delay = line.order * 54 + (line.count - 1 - index) * stagger;
+      const stagger = Math.min(100, 800 / Math.max(1, line.count - 1));
+      const delay = line.order * 80 + (line.count - 1 - index) * stagger;
       const travel = box.right + box.height * .25 + (line.right - box.right) * .55;
       return letter.animate([
         { transform: 'translateX(-' + travel + 'px)' },
         { transform: 'translateX(0)' }
-      ], { duration: 625, delay, easing: 'cubic-bezier(.16,.66,.28,1)', fill: 'backwards' }).finished;
+      ], { duration: 1000, delay, easing: 'cubic-bezier(.20,.60,.28,1)', fill: 'backwards' }).finished;
     });
     await Promise.allSettled(flights);
   } finally {
