@@ -154,6 +154,30 @@ nav { gap: clamp(20px, 3vw, 42px) }
   overflow: clip;
 }
 .hero-copy { padding: clamp(42px, 4.1vw, 64px) 0 clamp(44px, 4.25vw, 66px) }
+.hero-trail { display: none }
+@media screen and (any-hover: hover) and (any-pointer: fine) {
+  .motion-enabled .hero-trail {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    contain: paint;
+    opacity: .44;
+  }
+  .hero-trail-card {
+    position: absolute;
+    width: clamp(144px, 17vw, 238px);
+    background: center / contain no-repeat;
+    border-radius: 6px;
+    opacity: 0;
+  }
+  .hero-trail-logo { background-size: 65% auto }
+  .hero-trail-portrait { width: clamp(98px, 12vw, 155px) }
+  .dark .hero-trail-mono { filter: invert(1) }
+  .hero-trail:not(:empty) + .hero-copy { text-shadow: 0 0 6px var(--paper), 0 0 14px var(--paper) }
+  .hero-copy .actions { text-shadow: none }
+}
 .availability { gap: 7px }
 .availability::before { content: ""; width: 8px; height: 8px; background: #4d9c63; border-radius: 50%; margin-right: 4px }
 h1 { margin: 19px 0 23px -.045em; font-size: clamp(88px, 9.5vw, 136px); line-height: .91; letter-spacing: -.064em; font-weight: 700 }

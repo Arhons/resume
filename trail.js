@@ -3,19 +3,18 @@
   const hero = document.querySelector('.hero');
   const layer = hero.querySelector('.hero-trail');
   const root = document.documentElement;
-  const pointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const sources = ['agent.jpg', 'huggingface.svg', 'github.svg', 'ollama.png', 'transformer-cutout.png', 'ai-cutout.png', 'mcp-cutout.png'].map(name => `assets/trail-${name}`);
   const active = [];
-  let images = [];
-  let loading;
+  const images = [];
+  let loading = false;
   let index = 0;
   let depth = 0;
   let frame = 0;
   let pending;
   let last;
   let lastTime = 0;
-  const enabled = () => root.dataset.motion === 'on' && pointer.matches && !reduced.matches && !document.hidden;
+  const enabled = () => root.classList.contains('motion-enabled') && pointer.matches && !document.hidden;
   const clear = () => {
     cancelAnimationFrame(frame);
     frame = 0; pending = null; last = null; lastTime = 0; depth = 0;
@@ -23,12 +22,15 @@
   };
   const prepare = () => {
     if (loading || !enabled()) return;
-    loading = Promise.all(sources.map(src => new Promise(resolve => {
+    loading = true;
+    sources.forEach((src, slot) => {
       const image = new Image();
-      image.onload = () => resolve({ src, ratio: image.naturalWidth / image.naturalHeight });
-      image.onerror = () => resolve(null);
+      image.onload = () => {
+        images[slot] = { src, ratio: image.naturalWidth / image.naturalHeight };
+        if (pending && !frame) frame = requestAnimationFrame(paint);
+      };
       image.src = src;
-    }))).then(ready => { images = ready.filter(Boolean); });
+    });
   };
   const paint = () => {
     frame = 0;
@@ -43,13 +45,15 @@
     if (active.length >= 8) { const oldest = active.shift(); oldest.animation.cancel(); oldest.node.remove(); }
     const node = document.createElement('div');
     node.className = 'hero-trail-card';
-    const picture = images[index % images.length];
+    // Keep the original sequence, skipping images that are still loading.
+    while (!images[index % sources.length]) index++;
+    const picture = images[index % sources.length];
     node.style.backgroundImage = `url("${picture.src}")`;
     const logo = /huggingface|github|ollama/.test(picture.src);
     node.style.aspectRatio = logo ? '1' : String(picture.ratio);
     if (logo) node.classList.add('hero-trail-logo');
-    if (picture.src.includes('-cutout.')) node.classList.add('hero-trail-cutout');
-    if (picture.ratio < 1 && !logo) node.style.width = '187px';
+    if (/github|ollama/.test(picture.src)) node.classList.add('hero-trail-mono');
+    if (picture.ratio < 1 && !logo) node.classList.add('hero-trail-portrait');
     node.style.left = `${x}px`;
     node.style.top = `${y}px`;
     node.style.zIndex = String(++depth);
@@ -70,7 +74,7 @@
       if (at >= 0) active.splice(at, 1);
     }).catch(() => {});
   };
-  hero.addEventListener('pointerenter', prepare);
+  hero.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') prepare(); });
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !enabled()) return;
     prepare();
@@ -83,7 +87,6 @@
   window.addEventListener('resize', clear);
   document.addEventListener('visibilitychange', () => { if (!enabled()) clear(); });
   pointer.addEventListener('change', clear);
-  reduced.addEventListener('change', clear);
   window.addEventListener('beforeprint', clear);
-  new MutationObserver(() => { if (!enabled()) clear(); }).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+  new MutationObserver(() => { if (!enabled()) clear(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
 })();
