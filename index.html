@@ -13,7 +13,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-cyrillic-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=editorial-1">
+  <link rel="stylesheet" href="styles.css?v=editorial-2">
   <script src="carousel.js?v=editorial-1" defer></script>
   <script src="script.js?v=editorial-2" defer></script>
 </head>
@@ -172,6 +172,7 @@
                 <li>интегрировал систему с <strong>GigaChat API</strong>: реализовал взаимодействие RAG-пайплайна с языковой моделью для формирования ответов на пользовательские запросы по нормативной базе ПДД</li>
                 <li>подготовил корпус нормативных материалов, разбил документы на семантические фрагменты, построил векторный индекс для retrieval и организовал кэширование результатов для снижения задержки при повторных обращениях</li>
               </ul>
+              <p><strong>Стек</strong> — LangChain, <strong>Embeddings</strong>, Vector Store, Qdrant.</p>
             </div>
           </article>
         </div>
@@ -190,7 +191,7 @@
           <summary>ИИ-агенты</summary>
           <div class="tools">
             <span>LangGraph</span>
-            <span>LangChain</span>
+            <button data-projects="rag-pdd" aria-pressed="false">LangChain</button>
             <span>ReAct</span>
             <span>Plan-and-Execute</span>
             <span>Tool calls</span>
@@ -214,7 +215,7 @@
           <div class="tools">
             <button data-projects="rag-pdd" aria-pressed="false">LLM API</button>
             <button data-projects="rag-pdd" aria-pressed="false">GigaChat API</button>
-            <span>Embeddings</span>
+            <button data-projects="rag-pdd" aria-pressed="false">Embeddings</button>
             <span>Transformer</span>
             <span>Self-attention</span>
             <span>vLLM</span>
@@ -223,15 +224,18 @@
             <button data-projects="rag-pdd" aria-pressed="false">Classic RAG</button>
             <span>Agentic RAG</span>
             <button data-projects="rag-pdd" aria-pressed="false">Vector search</button>
-            <span>Qdrant</span>
+            <button data-projects="rag-pdd" aria-pressed="false">Vector Store</button>
+            <button data-projects="rag-pdd" aria-pressed="false">Qdrant</button>
             <button data-projects="rag-pdd" aria-pressed="false">Chunking</button>
             <span>Prompt engineering</span>
             <span>Context engineering</span>
           </div>
         </details>
         <details open>
-          <summary>Данные и речь</summary>
+          <summary>Data Science</summary>
           <div class="tools">
+            <span>Pandas</span>
+            <span>NumPy</span>
             <span>PyTorch</span>
             <button data-projects="recsys" aria-pressed="false">Boosting</button>
             <button data-projects="recsys" aria-pressed="false">TF-IDF</button>

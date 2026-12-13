@@ -396,7 +396,7 @@ footer h2 em { display: block; font-size: 1.18em }
   .print-only { display: block !important; margin-top: 5pt }
   .print-only a { text-decoration: underline; text-underline-offset: 2pt }
   .hero, .split, .showcase, .projects article, .cards article:not(.selected) { display: block !important; overflow: visible }
-  .hero-copy, #experience, section:not(.hero), footer .split { padding: 6pt 0 }
+  .hero-copy, #experience, section:not(.hero), footer .split { padding: 4pt 0 }
   h1, h1 em { font: bold 22pt Arial; letter-spacing: -.025em; display: inline; margin: 0 }
   .role { font-size: 12pt }
   .intro, .context, footer p { font-size: 10pt; margin-top: 3pt; max-width: none }
@@ -410,10 +410,10 @@ footer h2 em { display: block; font-size: 1.18em }
   .mono { font: 8pt Arial; letter-spacing: 0 }
   #skills > div:first-child { position: static }
   #matches, #skills .context, footer h2 { display: none !important }
-  .tree details, .records > div + div { padding: 2pt 0; margin: 0; border: 0 }
+  .tree details, .records > div + div { padding: 1pt 0; margin: 0; border: 0 }
   .tree summary, .tools, .tools * { display: inline; font: 9pt/1.4 Arial; padding: 0; margin: 0; border: 0; min-height: 0 }
   .tree summary { font-weight: bold; margin-right: 8pt }
-  .tools button { min-height: 0; color: inherit; font-weight: normal; text-decoration: none }
+  .tools button, .tools button[aria-pressed] { min-height: 0; color: inherit; font-weight: normal; text-decoration: none }
   .tools > :not(:last-child)::after { content: " · " }
   .split summary { min-height: 0 }
   .availability::before { display: none }
