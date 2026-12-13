@@ -13,7 +13,6 @@ const controls = stage.querySelectorAll('button');
 const statusText = section.querySelector('[role=status]');
 const mobile = matchMedia('(max-width: 700px)');
 let current = 0;
-let userView;
 let deck;
 
 function getPreference(key) {
@@ -134,10 +133,7 @@ function setupProjects() {
   if (!deck) return;
   modes.hidden = false;
   for (const button of modes.children) {
-    button.onclick = () => {
-      userView = button.dataset.view;
-      setView(userView);
-    };
+    button.onclick = () => setView(button.dataset.view);
   }
   articles.forEach((article, i) => {
     const button = document.createElement('button');
@@ -156,8 +152,7 @@ function setupProjects() {
     if (!stage.contains(event.target)) tabs.children[current].focus({preventScroll: true});
   };
   selectProject(0, false);
-  setView(mobile.matches ? 'list' : 'cards');
-  mobile.onchange = () => setView(userView || (mobile.matches ? 'list' : 'cards'));
+  setView('cards');
   window.addEventListener('hashchange', followProjectLink);
   window.addEventListener('load', followProjectLink);
 }
