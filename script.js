@@ -80,8 +80,11 @@ async function flyInHero() {
   }
 
   try {
-    await new Promise(requestAnimationFrame);
+    if (document.readyState !== 'complete') {
+      await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+    }
     await document.fonts.ready;
+    await new Promise(requestAnimationFrame);
     if (!root.classList.contains('intro-pending') || hero.getBoundingClientRect().bottom <= 0) return;
     window.addEventListener('resize', finish, { signal: events.signal });
     const range = document.createRange();
@@ -122,13 +125,13 @@ async function flyInHero() {
     root.classList.replace('intro-pending', 'intro-playing');
     // Send the farthest letters first so they never have to cross each other.
     const flights = letters.map(({ letter, line, box, index }) => {
-      const stagger = Math.min(135, 1050 / Math.max(1, line.count - 1));
-      const delay = 350 + line.order * 110 + (line.count - 1 - index) * stagger;
+      const stagger = Math.min(180, 1400 / Math.max(1, line.count - 1));
+      const delay = 800 + line.order * 140 + (line.count - 1 - index) * stagger;
       const travel = box.right + box.height * .25 + (line.right - box.right) * .55;
       return letter.animate([
         { transform: 'translateX(-' + travel + 'px)' },
         { transform: 'translateX(0)' }
-      ], { duration: 1400, delay, easing: 'cubic-bezier(.20,.60,.28,1)', fill: 'backwards' }).finished;
+      ], { duration: 1900, delay, easing: 'cubic-bezier(.20,.60,.28,1)', fill: 'backwards' }).finished;
     });
     await Promise.allSettled(flights);
   } finally {

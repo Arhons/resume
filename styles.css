@@ -315,7 +315,7 @@ footer h2 em { display: block; font-size: 1.18em }
 @media screen {
   :is(.intro-pending, .intro-playing) .hero-copy > :is(.availability, h1, .role, .intro) { opacity: 0 }
   .intro-playing .hero-copy > .availability { opacity: 1; color: transparent; text-shadow: none }
-  .intro-playing .availability::before { animation: arrive .3s var(--curve) 2.5s backwards }
+  .intro-playing .availability::before { animation: arrive .3s var(--curve) 3.8s backwards }
   .hero-flight {
     position: absolute;
     inset: 0 0 auto;
